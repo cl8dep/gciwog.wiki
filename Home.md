@@ -1,6 +1,6 @@
 # gciwog wiki
 
-gciwog runs `.gitlab-ci.yml` pipelines for repositories hosted outside GitLab, on the official `gitlab-runner`, with a web UI modeled on GitLab's CI pages. GitHub is the first supported forge.
+gciwog runs `.gitlab-ci.yml` pipelines for repositories hosted outside GitLab, on the official `gitlab-runner`, with a web UI modeled on GitLab's CI pages. Supported forges: GitHub, Forgejo, Gitea, Gogs, and Bitbucket Cloud.
 
 gciwog is not affiliated with or endorsed by GitLab Inc.
 
@@ -16,7 +16,7 @@ gciwog is not affiliated with or endorsed by GitLab Inc.
 
 ```mermaid
 flowchart LR
-    forge[GitHub] -- webhook --> gciwog
+    forge["GitHub / Forgejo / Gogs\nBitbucket Cloud"] -- webhook --> gciwog
     gciwog -- commit status --> forge
     runner[gitlab-runner] -- job API --> gciwog
     runner --> executor["your executor<br/>(Docker, shell, ...)"]
