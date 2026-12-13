@@ -33,30 +33,54 @@ Unknown keys are an error, so a typo never falls back to a default silently. Rel
 
 ## Environment variables
 
+### GitHub
+
 | Variable | Meaning |
 |---|---|
-| `PUBLIC_URL` | The URL people and GitHub use to reach gciwog, such as `https://ci.example.com`. Used for webhooks, the sign in callback, links in commit statuses and the URL given to runners. Defaults to `http://localhost<addr>`. |
+| `PUBLIC_URL` | The URL people and forges use to reach gciwog, such as `https://ci.example.com`. Used for webhooks, the sign in callback, links in commit statuses and the URL given to runners. Defaults to `http://localhost<addr>`. |
 | `GITHUB_APP_ID` | The GitHub App's ID. Setting it enables GitHub. |
 | `GITHUB_APP_KEY` | Path to the App's private key (`.pem`). |
 | `GITHUB_WEBHOOK_SECRET` | The App's webhook secret. |
-| `GITHUB_CLIENT_ID` | The App's client ID. With the secret below, enables sign in. |
+| `GITHUB_CLIENT_ID` | The App's client ID. With the secret below, enables sign in with GitHub. |
 | `GITHUB_CLIENT_SECRET` | The App's client secret. |
+
+### Forgejo / Gitea
+
+| Variable | Meaning |
+|---|---|
+| `FORGEJO_URL` | Base URL of the instance, e.g. `https://forgejo.example.com`. Setting it enables Forgejo/Gitea. |
+| `FORGEJO_WEBHOOK_SECRET` | The webhook secret configured in the repository. |
+| `FORGEJO_TOKEN` | Personal access token of the bot account. |
+| `FORGEJO_CLIENT_ID` | OAuth2 application client ID. With the secret below, enables sign in. |
+| `FORGEJO_CLIENT_SECRET` | OAuth2 application client secret. |
+
+### Gogs
+
+| Variable | Meaning |
+|---|---|
+| `GOGS_URL` | Base URL of the instance, e.g. `https://gogs.example.com`. Setting it enables Gogs. |
+| `GOGS_WEBHOOK_SECRET` | The webhook secret configured in the repository. |
+| `GOGS_TOKEN` | Personal access token of the bot account. |
+| `GOGS_CLIENT_ID` | OAuth2 application client ID. With the secret below, enables sign in. |
+| `GOGS_CLIENT_SECRET` | OAuth2 application client secret. |
+
+Multiple forges can be active at the same time by setting variables for each. Each forge handles only the webhooks sent to its own path (`/hooks/github`, `/hooks/forgejo`, `/hooks/gogs`).
 
 ## Access
 
-With sign in enabled, people sign in with GitHub and gciwog reads which repositories they can reach through the App:
+With sign in enabled, people sign in with any configured forge and gciwog reads which repositories they can reach on that forge:
 
-| Access on GitHub | In gciwog |
+| Access on the forge | In gciwog |
 |---|---|
 | Read (pull) | See pipelines, jobs, logs and artifacts. |
 | Write (push) | Also run manual jobs, retry and cancel. |
 | Listed in `admins` | Everything, in every repository, and manage runners. |
 
-Someone without access to any repository where the App is installed cannot sign in, unless they are an admin. Repositories they cannot read answer "not found".
+Someone without read access to any repository cannot sign in, unless they are an admin. Repositories they cannot read answer "not found".
 
-Sessions last 8 hours. Repository access is read at sign in, so a change on GitHub applies at the next sign in.
+Sessions last 8 hours. Repository access is read at sign in, so a change on the forge applies at the next sign in.
 
-Without `GITHUB_CLIENT_ID` and `GITHUB_CLIENT_SECRET`, gciwog runs in local mode: no sign in, and the UI only answers requests from the same machine.
+Without OAuth2 credentials for any forge, gciwog runs in local mode: no sign in, and the UI only answers requests from the same machine.
 
 ## Database
 
