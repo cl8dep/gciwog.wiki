@@ -1,6 +1,6 @@
 # gciwog wiki
 
-gciwog runs `.gitlab-ci.yml` pipelines for repositories hosted outside GitLab, on the official `gitlab-runner`, with a web UI modeled on GitLab's CI pages. Supported forges: GitHub, Forgejo, Gitea, Gogs, and Bitbucket Cloud.
+gciwog runs `.gitlab-ci.yml` pipelines for repositories hosted outside GitLab, on the official `gitlab-runner`, with a web UI modeled on GitLab's CI pages.
 
 gciwog is not affiliated with or endorsed by GitLab Inc.
 
