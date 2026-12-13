@@ -64,6 +64,16 @@ Unknown keys are an error, so a typo never falls back to a default silently. Rel
 | `GOGS_CLIENT_ID` | OAuth2 application client ID. With the secret below, enables sign in. |
 | `GOGS_CLIENT_SECRET` | OAuth2 application client secret. |
 
+### Bitbucket Cloud
+
+| Variable | Meaning |
+|---|---|
+| `BITBUCKET_TOKEN` | Repository (or workspace) access token. Setting it enables Bitbucket Cloud. |
+| `BITBUCKET_WEBHOOK_SECRET` | The webhook secret configured in the repository. |
+| `BITBUCKET_USERNAME` | Optional. Set together with an Atlassian API token for Basic auth instead of Bearer. |
+| `BITBUCKET_CLIENT_ID` | OAuth2 consumer key. With the secret below, enables sign in with Bitbucket. |
+| `BITBUCKET_CLIENT_SECRET` | OAuth2 consumer secret. |
+
 Multiple forges can be active at the same time by setting variables for each. Each forge handles only the webhooks sent to its own path (`/hooks/github`, `/hooks/forgejo`, `/hooks/gogs`).
 
 ## Access
