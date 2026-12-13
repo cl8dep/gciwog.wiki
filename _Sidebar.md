@@ -9,6 +9,7 @@
 
 **Forges**
 
+- [[GitHub]]
 - [[Forgejo]] (and Gitea)
 - [[Gogs]]
 
