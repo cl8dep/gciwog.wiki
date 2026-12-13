@@ -103,8 +103,8 @@ Legend: ✅ supported · ⚠️ partial · ❌ not supported
 | Pull request / merge request | ✅ | ✅ | |
 | `trigger:project`, `include`, `strategy`, `forward` (child pipelines) | ✅ | ✅ | |
 | Scheduled pipelines | ✅ | ❌ | Planned (see [#25](https://github.com/cl8dep/gciwog/issues/25)) |
-| API trigger | ✅ | ❌ | Not planned yet. Without this, pipelines cannot be triggered from external scripts or third-party webhooks |
-| Manual pipeline from UI | ✅ | ❌ | Not planned yet |
+| API trigger | ✅ | ❌ | Planned (see [#42](https://github.com/cl8dep/gciwog/issues/42)) |
+| Manual pipeline from UI | ✅ | ❌ | Planned (see [#43](https://github.com/cl8dep/gciwog/issues/43)) |
 | Fork PR | ✅ | ❌ | Planned (see [#24](https://github.com/cl8dep/gciwog/issues/24)). Requires an approval policy to avoid running untrusted code on privileged runners |
 | Merge result pipeline | ✅ | ❌ | Not planned yet |
 | Merge train | ✅ | ❌ | Not planned. Very high architectural complexity; requires sequential coordination across pipelines |
