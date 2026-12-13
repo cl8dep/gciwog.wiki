@@ -1,9 +1,15 @@
 **[[Home]]**
 
 - [[Installation]]
+- [[Docker Compose]]
 - [[Configuration]]
 - [[Runners]]
 - [[Pipelines]]
 - [[Known limitations]]
+
+**Forges**
+
+- [[Forgejo]] (and Gitea)
+- [[Gogs]]
 
 [Repository](https://github.com/cl8dep/gciwog) · [Releases](https://github.com/cl8dep/gciwog/releases) · [Report a bug](https://github.com/cl8dep/gciwog/issues/new/choose)
