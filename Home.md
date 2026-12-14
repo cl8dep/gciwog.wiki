@@ -1,29 +1,23 @@
-# gciwog wiki
+# gciwog
 
-gciwog runs `.gitlab-ci.yml` pipelines for repositories hosted outside GitLab, on the official `gitlab-runner`, with a web UI modeled on GitLab's CI pages.
-
-gciwog is not affiliated with or endorsed by GitLab Inc.
-
-## Pages
-
-- [[Installation]]: get the binary or the Docker image, create the GitHub App and start the server.
-- [[Configuration]]: the settings file and the environment variables.
-- [[Runners]]: register `gitlab-runner` and route jobs with tags.
-- [[Pipelines]]: what gciwog does with a push or a pull request, and the supported `.gitlab-ci.yml` syntax.
-- [[Known limitations]]: what does not work yet.
-
-## How it fits together
+gciwog runs `.gitlab-ci.yml` pipelines for repositories on GitHub, Forgejo, Gogs or Bitbucket Cloud, using the official `gitlab-runner` and a web UI modeled on GitLab's CI pages. It is not affiliated with or endorsed by GitLab Inc.
 
 ```mermaid
 flowchart LR
-    forge["GitHub / Forgejo / Gogs\nBitbucket Cloud"] -- webhook --> gciwog
+    forge["GitHub / Forgejo\nGogs / Bitbucket"] -- webhook --> gciwog
     gciwog -- commit status --> forge
     runner[gitlab-runner] -- job API --> gciwog
-    runner --> executor["your executor<br/>(Docker, shell, ...)"]
+    runner --> executor["Docker · shell · k8s · …"]
     browser -- UI --> gciwog
 ```
 
-1. A push or pull request reaches gciwog as a webhook.
-2. gciwog reads `.gitlab-ci.yml` at that commit and builds the pipeline.
-3. `gitlab-runner` asks gciwog for jobs, runs them and sends back logs and artifacts.
-4. gciwog sets a commit status per job on GitHub and shows everything in the UI.
+A push or pull request arrives as a webhook. gciwog reads `.gitlab-ci.yml` at that commit, builds the pipeline, and hands jobs to `gitlab-runner`. Results appear in the UI and as commit statuses on the forge.
+
+## Pages
+
+- [[Installation]] — get gciwog running and connected to your forge (Docker Compose, binary, or source)
+- [[Configuration]] — settings file and environment variables
+- [[Runners]] — register `gitlab-runner` and route jobs with tags
+- [[Pipelines]] — supported `.gitlab-ci.yml` keywords and pipeline behavior
+- [[Known limitations]] — what is not yet implemented
+- [[Why gciwog]] — motivation and design decisions

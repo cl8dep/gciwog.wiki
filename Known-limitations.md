@@ -30,7 +30,7 @@ Legend: ✅ supported · ⚠️ partial · ❌ not supported
 | `needs:pipeline:job` | ✅ | ❌ | Planned (see [#31](https://github.com/cl8dep/gciwog/issues/31)) |
 | `needs:project` | ✅ | ❌ | Not planned. Requires forge-specific artifact APIs with no uniform interface across GitHub, Forgejo and Bitbucket |
 | `dependencies`, `interruptible` | ✅ | ✅ | |
-| `resource_group` | ✅ | ❌ | Planned (see [#32](https://github.com/cl8dep/gciwog/issues/32)) |
+| `resource_group` | ✅ | ✅ | |
 | `coverage` | ✅ | ❌ | Planned (see [#33](https://github.com/cl8dep/gciwog/issues/33)) |
 | `pages` | ✅ | ❌ | Not planned. Requires built-in static site hosting |
 | `secrets:`, `id_tokens:` | ✅ | ❌ | Not planned short-term (see [discussion #28](https://github.com/cl8dep/gciwog/discussions/28)). Without this, Vault, GCP and AWS secrets cannot be fetched from the pipeline |
@@ -60,10 +60,11 @@ Legend: ✅ supported · ⚠️ partial · ❌ not supported
 |---|---|---|---|
 | `artifacts:paths`, `exclude`, `name`, `untracked`, `when`, `expire_in` | ✅ | ✅ | |
 | `artifacts:expose_as` | ✅ | ❌ | Not planned. Requires per-forge MR UI integration |
-| `artifacts:reports:junit` | ✅ | ⚠️ | Stored as artifact; not rendered in the UI. Planned (see [#35](https://github.com/cl8dep/gciwog/issues/35)) |
+| `artifacts:reports:junit` | ✅ | ✅ | Rendered in the pipeline Tests tab |
 | `artifacts:reports:coverage_report` | ✅ | ⚠️ | Stored; not rendered. Planned (see [#39](https://github.com/cl8dep/gciwog/issues/39)) |
 | `artifacts:reports:sast`, `secret_detection`, `dependency_scanning` and others | ✅ | ⚠️ | Stored; not rendered. Planned (see [#37](https://github.com/cl8dep/gciwog/issues/37)) |
-| `artifacts:reports:dotenv`, `terraform`, `cyclonedx` | ✅ | ⚠️ | Stored; not rendered. Not planned short-term |
+| `artifacts:reports:terraform` | ✅ | ✅ | Rendered in the pipeline Terraform tab (visual and raw diff) |
+| `artifacts:reports:dotenv`, `cyclonedx` | ✅ | ⚠️ | Stored; not rendered. Not planned short-term |
 | `artifacts:access` | ✅ | ❌ | Not planned. Requires protected branches and per-project roles |
 
 ## Cache
@@ -147,7 +148,7 @@ Legend: ✅ supported · ⚠️ partial · ❌ not supported
 | Pipeline, job and log pagination | ✅ | ✅ | |
 | Virtual scroll for large logs | ✅ | ✅ | Windowed 2 MB fetch; only visible rows in the DOM |
 | Log retention | ✅ | ✅ | |
-| Real-time log streaming (WebSocket) | ✅ | ❌ | Planned (see [#40](https://github.com/cl8dep/gciwog/issues/40)). The UI currently polls every 2 s |
+| Real-time log streaming (SSE) | ✅ | ✅ | Server-sent events for logs and pipeline/job events |
 | Report rendering (JUnit, coverage, security) | ✅ | ❌ | Planned (see [#35](https://github.com/cl8dep/gciwog/issues/35), [#37](https://github.com/cl8dep/gciwog/issues/37), [#39](https://github.com/cl8dep/gciwog/issues/39)) |
 | Deployment environments UI | ✅ | ❌ | Not planned |
 | Container / package registry | ✅ | ❌ | Not planned. Jobs that push images need their own registry |

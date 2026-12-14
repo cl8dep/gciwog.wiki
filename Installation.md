@@ -1,108 +1,231 @@
 # Installation
 
-gciwog ships as a single static binary and as a Docker image. Both contain everything, the UI included.
+gciwog ships as a single static binary and as a Docker image. Both include the web UI.
 
 ## 1. Get gciwog
 
-### Docker image
+**Docker** — pull the image:
 
 ```sh
 docker pull ghcr.io/cl8dep/gciwog:latest
 ```
 
-The image is built `FROM scratch`: it holds the static binary and CA certificates, nothing else. It runs as user `65532` and keeps its data in the `/data` volume, which is also its working directory, so a settings file at `/data/gciwog.yaml` is read on start.
-
-### Binary
-
-Download the archive for your system from the [releases page](https://github.com/cl8dep/gciwog/releases) (Linux and macOS, amd64 and arm64), check it against `checksums.txt` and unpack it:
+**Binary** — download from the [releases page](https://github.com/cl8dep/gciwog/releases) (Linux and macOS, amd64 and arm64):
 
 ```sh
 tar -xzf gciwog_v*_linux_amd64.tar.gz
 ./gciwog -version
 ```
 
-### From source
-
-With Go 1.27 or newer:
+**From source** — requires Go 1.27+, Node 24 and pnpm:
 
 ```sh
 git clone https://github.com/cl8dep/gciwog.git && cd gciwog
+(cd web && pnpm install && pnpm build)
 CGO_ENABLED=0 go build -o bin/gciwog ./cmd/gciwog
 ```
 
 ## 2. Give it a public URL
 
-GitHub must reach gciwog's webhook, and people must reach its UI. In production, put gciwog behind your reverse proxy with HTTPS. For a test, a Cloudflare quick tunnel is enough:
+Your forge must reach gciwog's webhook endpoint, and people must reach its UI. In production, put gciwog behind a reverse proxy with HTTPS. For a quick test:
 
 ```sh
 cloudflared tunnel --url http://localhost:8080
 ```
 
-A quick tunnel's URL changes on every run; update the App's webhook and callback URLs when it does.
+A quick-tunnel URL changes on every run; update the forge webhook URL when it does.
 
-## 3. Create the GitHub App
+## 3. Connect a forge
 
-On GitHub: **Settings → Developer settings → GitHub Apps → New GitHub App** (or the same under an organization).
+Each forge needs a webhook to deliver push and pull request events, and a token for gciwog to call the forge API. OAuth2 credentials are optional and enable sign in. All fields can be set in `gciwog.yaml` or as environment variables — see [[Configuration]].
+
+You can connect more than one forge at the same time.
+
+### GitHub
+
+**Create a GitHub App** — Settings → Developer settings → GitHub Apps → New GitHub App:
 
 | Field | Value |
 |---|---|
 | Webhook URL | `<public URL>/hooks/github` |
-| Webhook secret | a random string, e.g. `openssl rand -hex 32` |
+| Webhook secret | random string, e.g. `openssl rand -hex 32` |
 | Callback URL | `<public URL>/auth/callback` |
 | Expire user authorization tokens | on |
-| Repository permissions | Contents: Read and write, Commit statuses: Read and write, Metadata: Read-only, Pull requests: Read-only |
-| Subscribe to events | Push, Pull request |
+| Repository permissions | Contents: Read and write · Commit statuses: Read and write · Metadata: Read-only · Pull requests: Read-only |
+| Subscribe to events | Push · Pull request |
 
-Contents needs write access only for the `release` keyword, which creates tags and releases; Read-only is enough otherwise.
+> Contents needs Write only if you use the `release` keyword. Read-only is enough otherwise.
 
-After creating it, note the **App ID** and the **Client ID**, then generate a **private key** (a `.pem` file) and a **client secret**. Keep the key out of any repository.
+After creating the App, note the **App ID** and **Client ID**, generate a **private key** (`.pem`) and a **Client Secret**. Keep the private key out of any repository. Then go to **Install App** and select the repositories gciwog should build.
 
-Install the App on the repositories gciwog should build: **Install App** on the App's page.
+In `gciwog.yaml`:
+
+```yaml
+github:
+  app_id: "123456"
+  app_key: /run/secrets/github-app.pem
+  webhook_secret: ...
+  client_id: ...      # optional — enables sign in
+  client_secret: ...  # optional
+```
+
+### Forgejo / Gitea
+
+**Create a bot account** (e.g. `gciwog-bot`) with at least Write access to every repository it should build.
+
+**Generate a personal access token** — Settings → Applications → Access Token:
+
+| Permission | Access |
+|---|---|
+| `issue` | Read |
+| `repository` | Read and write |
+| `user` | Read |
+
+**Create a webhook** in each repository — Settings → Webhooks → Add Webhook → Gitea:
+
+| Field | Value |
+|---|---|
+| Target URL | `<public URL>/hooks/forgejo` (Forgejo) or `/hooks/gitea` (Gitea) |
+| Content type | `application/json` |
+| Secret | random string |
+| Trigger | Push events · Pull request events |
+
+> Gitea v28+ blocks deliveries to private IPs. If gciwog is on the same host, start Gitea with `GITEA__security__ALLOWED_HOST_LIST=<gciwog-ip>`, or `GITEA__webhook__EGRESS_MODE=lax` for development only.
+
+**OAuth2** (optional) — Settings → Applications → OAuth2 Applications → Create, with Redirect URI `<public URL>/auth/callback`.
+
+In `gciwog.yaml`:
+
+```yaml
+forgejo:
+  url: https://forgejo.example.com
+  token: ...
+  webhook_secret: ...
+  client_id: ...      # optional
+  client_secret: ...  # optional
+```
+
+For Gitea, use the same fields — the implementation is identical.
+
+### Gogs
+
+Setup is identical to Forgejo except Gogs does not have per-scope tokens (the token has full account access), and the webhook path is `/hooks/gogs`.
+
+**Create a bot account**, generate a token (User Settings → Applications → Access Token), and add a webhook in each repository — Settings → Webhooks → Add Webhook → Gogs:
+
+| Field | Value |
+|---|---|
+| Payload URL | `<public URL>/hooks/gogs` |
+| Content type | `application/json` |
+| Secret | random string |
+| Trigger | Push events · Pull request events |
+
+**OAuth2** (optional) — requires admin: Site Administration → OAuth2 Applications, with Redirect URI `<public URL>/auth/callback`.
+
+In `gciwog.yaml`:
+
+```yaml
+gogs:
+  url: https://gogs.example.com
+  token: ...
+  webhook_secret: ...
+  client_id: ...      # optional
+  client_secret: ...  # optional
+```
+
+### Bitbucket Cloud
+
+**Create a repository access token** — Repository settings → Security → Access tokens:
+
+| Scope | Access |
+|---|---|
+| Repositories | Read and Write |
+| Pull requests | Read |
+
+> For multiple repositories, a workspace access token (Bitbucket Cloud Premium) with the same scopes covers all of them. Set `bitbucket.username` to your Atlassian username when using a workspace token.
+
+**Create a webhook** — Repository settings → Workflow → Webhooks → Add webhook:
+
+| Field | Value |
+|---|---|
+| URL | `<public URL>/hooks/bitbucket` |
+| Secret | random string |
+| Triggers | Push · Pull request: Created · Pull request: Updated |
+
+**OAuth2** (optional) — Workspace settings → Apps and features → OAuth consumers → Add consumer, with Callback URL `<public URL>/auth/callback` and permissions: Account (Email + Read), Repositories (Read + Write), Pull requests (Read).
+
+In `gciwog.yaml`:
+
+```yaml
+bitbucket:
+  token: ...
+  webhook_secret: ...
+  client_id: ...      # optional
+  client_secret: ...  # optional
+```
 
 ## 4. Start gciwog
 
-Put your GitHub login under `admins` in the settings file, so you can manage runners once signed in:
+Add your forge login to `admins` in `gciwog.yaml` so you can manage runners after signing in:
 
 ```yaml
-# gciwog.yaml
-admins: [your-github-login]
+admins: [your-forge-login]
 ```
 
-With Docker:
+**Docker Compose** (recommended — includes a runner):
+
+```sh
+curl -O https://raw.githubusercontent.com/cl8dep/gciwog/main/compose-example.yml
+cp compose-example.yml compose.yml
+docker compose up -d
+```
+
+**Docker (standalone):**
 
 ```sh
 docker volume create gciwog
 docker run -d --name gciwog -p 8080:8080 \
   -v gciwog:/data \
   -v /path/to/gciwog.yaml:/data/gciwog.yaml:ro \
-  -v /path/to/app.private-key.pem:/run/secrets/github-app.pem:ro \
-  -e PUBLIC_URL=https://ci.example.com \
-  -e GITHUB_APP_ID=123456 \
-  -e GITHUB_APP_KEY=/run/secrets/github-app.pem \
-  -e GITHUB_WEBHOOK_SECRET=... \
-  -e GITHUB_CLIENT_ID=... \
-  -e GITHUB_CLIENT_SECRET=... \
   ghcr.io/cl8dep/gciwog:latest
 ```
 
-The files you mount must be readable by user `65532`.
+Files mounted into `/data` must be readable by user `65532`. If using GitHub, also mount the private key and set `github.app_key` to its path inside the container.
 
-With the binary, set the same environment variables and run `./gciwog` from the directory that holds `gciwog.yaml`, or pass `-config /path/to/gciwog.yaml`.
+**Binary:**
 
-Open the public URL and sign in with GitHub. The log shows the webhook and callback URLs gciwog expects.
+```sh
+./gciwog                        # reads gciwog.yaml in the current directory
+./gciwog -config /path/to/file  # explicit config path
+```
 
 ## 5. Add a runner and push
 
-Create a runner in **Admin → Runners** and start `gitlab-runner` with its token, as described in [[Runners]]. Then add a `.gitlab-ci.yml` to an installed repository and push. Each job shows on the commit as a `gciwog/<job>` status whose Details link opens the job in the UI.
+Create a runner token in **Admin → Runners → New runner**. Then register `gitlab-runner`:
 
-## Trying it without GitHub
+**With Docker Compose:**
 
-Without the GitHub variables, gciwog runs in local mode: no sign in, and the UI answers only requests from the same machine, as admin. It can build one commit of any public repository:
+```sh
+docker compose exec runner gitlab-runner register \
+  --non-interactive \
+  --url http://gciwog:8080 \
+  --token <runner-token> \
+  --executor docker \
+  --docker-image alpine:latest
+```
+
+**Standalone runner** — see [[Runners]] for all options.
+
+Then push a `.gitlab-ci.yml` to any installed repository. Each job appears in the UI and as a `gciwog/<job>` commit status on the forge.
+
+## Local mode
+
+Without forge config, gciwog runs with no sign in and only accepts requests from the same machine. It can build one commit of any public repository:
 
 ```sh
 ./gciwog -ci examples/.gitlab-ci.yml \
-  -repo https://github.com/octocat/Hello-World.git -ref master \
-  -sha 7fd1a60b01f91b314f59955a4e4d4e80d8edf11d
+  -repo https://github.com/octocat/Hello-World.git \
+  -ref master -sha 7fd1a60b01f91b314f59955a4e4d4e80d8edf11d
 ```
 
-Local mode needs the binary: from a container, requests arrive from the Docker network rather than from the machine itself, so the UI refuses them.
+Local mode does not work from the Docker image: container requests arrive from the Docker network, not from the machine itself.
