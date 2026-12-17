@@ -4,9 +4,7 @@ gciwog ships as a single static binary and as a Docker image. Both include the w
 
 ## 1. Get gciwog
 
-**Using Docker Compose** — pull the image:
-
-With Docker Compose (recommended — includes a runner):
+**Using Docker Compose (Recommended) **
 
 ```sh
 curl -O https://raw.githubusercontent.com/cl8dep/gciwog/main/compose-example.yml
@@ -16,14 +14,18 @@ cp gciwog-example.yaml gciwog.yaml
 docker compose up -d
 ```
 
-**Binary** — download from the [releases page](https://github.com/cl8dep/gciwog/releases) (Linux and macOS, amd64 and arm64):
+**Binary**
+
+Download from the [releases page](https://github.com/cl8dep/gciwog/releases) (Linux and macOS, amd64 and arm64):
 
 ```sh
 tar -xzf gciwog_v*_linux_amd64.tar.gz
 ./gciwog -version
 ```
 
-**From source** — requires Go 1.27+, Node 24 and pnpm:
+**From source**
+
+Requires Go 1.27+, Node 24 and pnpm:
 
 ```sh
 git clone https://github.com/cl8dep/gciwog.git && cd gciwog
