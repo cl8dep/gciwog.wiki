@@ -4,11 +4,9 @@ gciwog runs jobs on the official, unmodified `gitlab-runner`. It speaks the same
 
 ## Register a runner
 
-1. In the UI, open **Admin → Runners → New runner**. Give it a description and, optionally, tags.
-2. Copy the `glrt-` token it shows. It is shown only once; gciwog stores only its hash.
-3. Register `gitlab-runner` with gciwog's URL and that token.
+In the UI, open **Admin → Runners → New runner**. Give it a description and, optionally, tags. Execute the command shown in the UI to register the runner with gciwog's URL and that token. 
 
-With Docker:
+If you want to run jobs in Docker, you must mount the Docker socket into the runner container:
 
 ```sh
 docker volume create gciwog-runner

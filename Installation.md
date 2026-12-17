@@ -4,7 +4,7 @@ gciwog ships as a single static binary and as a Docker image. Both include the w
 
 ## 1. Get gciwog
 
-**Using Docker** — pull the image:
+**Using Docker Compose** — pull the image:
 
 With Docker Compose (recommended — includes a runner):
 
@@ -15,15 +15,6 @@ cp compose-example.yml compose.yml
 cp gciwog-example.yaml gciwog.yaml
 docker compose up -d
 ```
-
-With Docker (standalone):
-
-```sh
-docker volume create gciwog-data
-docker run --restart unless-stopped -p 8080:8080 -v gciwog-data:/data -v ./gciwog.yaml:/data/gciwog.yaml:ro -v ./app.private-key.pem:/run/secrets/github-app.pem:ro ghcr.io/cl8dep/gciwog:latest
-```
-
-Important: the .pem file should be available only if you use GitHub. If you don't, remove the `-v ./app.private-key.pem:/run/secrets/github-app.pem:ro` part. This is discussed in the Connect a forge section.
 
 **Binary** — download from the [releases page](https://github.com/cl8dep/gciwog/releases) (Linux and macOS, amd64 and arm64):
 
@@ -86,9 +77,13 @@ github:
 
 ### Forgejo / Gitea
 
-**Create a bot account** (e.g. `gciwog-bot`) with at least Write access to every repository it should build.
+**Create a bot account** (e.g. `gciwog-bot`) with at least Write access to every repository it should build. 
 
-**Generate a personal access token** — Settings → Applications → Access Token:
+This account is intended for gciwog only, and should not be used for anything else. If you use your own account for gciwog, it will create commits and pull requests on your behalf that can be confusing.
+
+**Generate a personal access token** 
+
+You can create one in Settings → Applications → Access Token:
 
 | Permission | Access |
 |---|---|
@@ -96,7 +91,9 @@ github:
 | `repository` | Read and write |
 | `user` | Read |
 
-**Create a webhook** in each repository — Settings → Webhooks → Add Webhook → **Forgejo** (on Forgejo) or **Gitea** (on Gitea):
+**Create a webhook** 
+
+You can create one at repository level or account level in Settings → Webhooks → Add Webhook → **Forgejo** (on Forgejo) or **Gitea** (on Gitea):
 
 | Field | Value |
 |---|---|
@@ -105,15 +102,21 @@ github:
 | Secret | random string |
 | Trigger | Custom events... |
 
-Under **Repository events** check **Push**. Under **Pull request events** check **Modification** and **Synchronized**. Alternatively, select **All events** — gciwog ignores events it does not handle.
+Then on the triggers, select Custom Events:
+- Under **Repository events** check **Push**. 
+- Under **Pull request events** check **Modification** and **Synchronized**. 
+
+Alternatively, select **All events**, gciwog ignores events it does not handle.
 
 ![Forgejo/Gitea custom events](forgejo-webhook-custom-events.png)
 
 > Gitea v28+ blocks deliveries to private IPs. If gciwog is on the same host, start Gitea with `GITEA__security__ALLOWED_HOST_LIST=<gciwog-ip>`, or `GITEA__webhook__EGRESS_MODE=lax` for development only.
 
-**OAuth2** (optional) — Settings → Applications → OAuth2 Applications → Create, with Redirect URI `<public URL>/auth/callback`.
+**OAuth2** 
 
-In `gciwog.yaml`:
+This is optional and enables sign in using Forgejo or Gitea as an identity provider. Create an OAuth2 application in Settings → Applications → OAuth2 Applications → Create, with Redirect URI `<public URL>/auth/callback`.
+
+Then in `gciwog.yaml` put the bot token and webhook secret, and optionally the OAuth2 credentials:
 
 ```yaml
 forgejo:
@@ -124,7 +127,7 @@ forgejo:
   client_secret: ...  # optional
 ```
 
-For Gitea, use the same fields — the implementation is identical.
+For Gitea, use the same fields, the implementation is identical.
 
 ### Gogs
 
@@ -189,18 +192,7 @@ bitbucket:
 
 ## 4. Start gciwog
 
-**Docker Compose** (recommended):
-
-```sh
-curl -O https://raw.githubusercontent.com/cl8dep/gciwog/main/compose-example.yml
-curl -O https://raw.githubusercontent.com/cl8dep/gciwog/main/gciwog-example.yaml
-cp compose-example.yml compose.yml
-cp gciwog-example.yaml gciwog.yaml
-# Edit gciwog.yaml with your forge credentials
-docker compose up -d
-```
-
-> Files in `/data` inside the container must be readable by user `65532`. If using GitHub, also mount the private key and point `github.app_key` to its path inside the container.
+After you set up the forge(s), start gciwog with the config file:
 
 **Binary:**
 
@@ -209,20 +201,17 @@ docker compose up -d
 ./gciwog -config /path/to/file  # explicit config path
 ```
 
-## 5. Add a runner and push
-
-Create a runner token in **Admin → Runners → New runner**. Then register `gitlab-runner` — see [[Runners]] for executor options and configuration.
-
-Then push a `.gitlab-ci.yml` to any installed repository. Each job appears in the UI and as a `gciwog/<job>` commit status on the forge.
-
-## Local mode
-
-Without forge config, gciwog runs with no sign in and only accepts requests from the same machine. It can build one commit of any public repository:
+**Docker Compose:**
 
 ```sh
-./gciwog -ci examples/.gitlab-ci.yml \
-  -repo https://github.com/octocat/Hello-World.git \
-  -ref master -sha 7fd1a60b01f91b314f59955a4e4d4e80d8edf11d
+docker compose up -d
 ```
 
-Local mode does not work from the Docker image: container requests arrive from the Docker network, not from the machine itself.
+Files in `/data` inside the container must be readable by user `65532`. If using GitHub, also mount the private key and point `github.app_key` to its path inside the container.
+
+
+## 5. Add a runner and push
+
+Create a runner token in **Admin → Runners → New runner**. Then register `gitlab-runner`, see [[Runners]] for executor options and configuration.
+
+Then push a `.gitlab-ci.yml` to any installed repository. Each job appears in the UI and as a `gciwog/<job>` commit status on the forge.
