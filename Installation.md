@@ -11,7 +11,6 @@ curl -O https://raw.githubusercontent.com/cl8dep/gciwog/main/compose-example.yml
 curl -O https://raw.githubusercontent.com/cl8dep/gciwog/main/gciwog-example.yaml
 cp compose-example.yml compose.yml
 cp gciwog-example.yaml gciwog.yaml
-docker compose up -d
 ```
 
 **Binary**
