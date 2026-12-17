@@ -4,11 +4,26 @@ gciwog ships as a single static binary and as a Docker image. Both include the w
 
 ## 1. Get gciwog
 
-**Docker** — pull the image:
+**Using Docker** — pull the image:
+
+With Docker Compose (recommended — includes a runner):
 
 ```sh
-docker pull ghcr.io/cl8dep/gciwog:latest
+curl -O https://raw.githubusercontent.com/cl8dep/gciwog/main/compose-example.yml
+curl -O https://raw.githubusercontent.com/cl8dep/gciwog/main/gciwog-example.yaml
+cp compose-example.yml compose.yml
+cp gciwog-example.yaml gciwog.yaml
+docker compose up -d
 ```
+
+With Docker (standalone):
+
+```sh
+docker volume create gciwog-data
+docker run --restart unless-stopped -p 8080:8080 -v gciwog-data:/data -v ./gciwog.yaml:/data/gciwog.yaml:ro -v ./app.private-key.pem:/run/secrets/github-app.pem:ro ghcr.io/cl8dep/gciwog:latest
+```
+
+Important: the .pem file should be available only if you use GitHub. If you don't, remove the `-v ./app.private-key.pem:/run/secrets/github-app.pem:ro` part. This is discussed in the Connect a forge section.
 
 **Binary** — download from the [releases page](https://github.com/cl8dep/gciwog/releases) (Linux and macOS, amd64 and arm64):
 
@@ -27,7 +42,7 @@ CGO_ENABLED=0 go build -o bin/gciwog ./cmd/gciwog
 
 ## 2. Give it a public URL
 
-Your forge must reach gciwog's webhook endpoint, and people must reach its UI. In production, put gciwog behind a reverse proxy with HTTPS. For a quick test:
+Your forge must reach gciwog's webhook endpoint, and people must reach its UI. In production, put gciwog behind a reverse proxy with HTTPS. For a quick test you can use Cloudflare Tunnel:
 
 ```sh
 cloudflared tunnel --url http://localhost:8080
@@ -37,7 +52,7 @@ A quick-tunnel URL changes on every run; update the forge webhook URL when it do
 
 ## 3. Connect a forge
 
-Each forge needs a webhook to deliver push and pull request events, and a token for gciwog to call the forge API. OAuth2 credentials are optional and enable sign in. All fields can be set in `gciwog.yaml` or as environment variables — see [[Configuration]].
+Each forge needs a webhook to deliver push and pull request events, and a token for gciwog to call the forge API. OAuth2 credentials are optional and enable sign in. All fields can be set in `gciwog.yaml` or as environment variables. See [[Configuration]].
 
 You can connect more than one forge at the same time.
 
@@ -174,31 +189,18 @@ bitbucket:
 
 ## 4. Start gciwog
 
-Add your forge login to `admins` in `gciwog.yaml` so you can manage runners after signing in:
-
-```yaml
-admins: [your-forge-login]
-```
-
-**Docker Compose** (recommended — includes a runner):
+**Docker Compose** (recommended):
 
 ```sh
 curl -O https://raw.githubusercontent.com/cl8dep/gciwog/main/compose-example.yml
+curl -O https://raw.githubusercontent.com/cl8dep/gciwog/main/gciwog-example.yaml
 cp compose-example.yml compose.yml
+cp gciwog-example.yaml gciwog.yaml
+# Edit gciwog.yaml with your forge credentials
 docker compose up -d
 ```
 
-**Docker (standalone):**
-
-```sh
-docker volume create gciwog
-docker run -d --name gciwog -p 8080:8080 \
-  -v gciwog:/data \
-  -v /path/to/gciwog.yaml:/data/gciwog.yaml:ro \
-  ghcr.io/cl8dep/gciwog:latest
-```
-
-Files mounted into `/data` must be readable by user `65532`. If using GitHub, also mount the private key and set `github.app_key` to its path inside the container.
+> Files in `/data` inside the container must be readable by user `65532`. If using GitHub, also mount the private key and point `github.app_key` to its path inside the container.
 
 **Binary:**
 
@@ -211,18 +213,16 @@ Files mounted into `/data` must be readable by user `65532`. If using GitHub, al
 
 Create a runner token in **Admin → Runners → New runner**. Then register `gitlab-runner`:
 
-**With Docker Compose:**
-
 ```sh
-docker compose exec runner gitlab-runner register \
+gitlab-runner register \
   --non-interactive \
-  --url http://gciwog:8080 \
+  --url http://<gciwog-host>:8080 \
   --token <runner-token> \
   --executor docker \
   --docker-image alpine:latest
 ```
 
-**Standalone runner** — see [[Runners]] for all options.
+**See [[Runners]] for all executor options and advanced configuration.**
 
 Then push a `.gitlab-ci.yml` to any installed repository. Each job appears in the UI and as a `gciwog/<job>` commit status on the forge.
 
