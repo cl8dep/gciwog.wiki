@@ -120,11 +120,11 @@ Setup is identical to Forgejo except Gogs does not have per-scope tokens (the to
 | Field | Value |
 |---|---|
 | Payload URL | `<public URL>/hooks/gogs` |
-| Content type | `application/json` |
+| Content Type | `application/json` |
 | Secret | random string |
-| Trigger | Custom events... |
+| Trigger | Let me choose what I need |
 
-Under **Repository events** check **Push**. Under **Pull request events** check **Modification** and **Synchronized**. Alternatively, select **All events**.
+Check **Push** and **Pull Request**. Alternatively, select **I need everything**.
 
 ![Gogs custom events](gogs-webhook-custom-events.png)
 
