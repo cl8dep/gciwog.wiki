@@ -211,18 +211,7 @@ docker compose up -d
 
 ## 5. Add a runner and push
 
-Create a runner token in **Admin → Runners → New runner**. Then register `gitlab-runner`:
-
-```sh
-gitlab-runner register \
-  --non-interactive \
-  --url http://<gciwog-host>:8080 \
-  --token <runner-token> \
-  --executor docker \
-  --docker-image alpine:latest
-```
-
-**See [[Runners]] for all executor options and advanced configuration.**
+Create a runner token in **Admin → Runners → New runner**. Then register `gitlab-runner` — see [[Runners]] for executor options and configuration.
 
 Then push a `.gitlab-ci.yml` to any installed repository. Each job appears in the UI and as a `gciwog/<job>` commit status on the forge.
 
