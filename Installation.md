@@ -81,14 +81,16 @@ github:
 | `repository` | Read and write |
 | `user` | Read |
 
-**Create a webhook** in each repository — Settings → Webhooks → Add Webhook → Gitea:
+**Create a webhook** in each repository — Settings → Webhooks → Add Webhook → **Forgejo** (on Forgejo) or **Gitea** (on Gitea):
 
 | Field | Value |
 |---|---|
-| Target URL | `<public URL>/hooks/forgejo` (Forgejo) or `/hooks/gitea` (Gitea) |
+| Target URL | `<public URL>/hooks/forgejo` (Forgejo) or `<public URL>/hooks/gitea` (Gitea) |
 | Content type | `application/json` |
 | Secret | random string |
-| Trigger | Push events · Pull request events |
+| Trigger | Custom events... |
+
+Under **Repository events** check **Push**. Under **Pull request events** check **Modification** and **Synchronized**. Alternatively, select **All events** — gciwog ignores events it does not handle.
 
 > Gitea v28+ blocks deliveries to private IPs. If gciwog is on the same host, start Gitea with `GITEA__security__ALLOWED_HOST_LIST=<gciwog-ip>`, or `GITEA__webhook__EGRESS_MODE=lax` for development only.
 
@@ -111,14 +113,16 @@ For Gitea, use the same fields — the implementation is identical.
 
 Setup is identical to Forgejo except Gogs does not have per-scope tokens (the token has full account access), and the webhook path is `/hooks/gogs`.
 
-**Create a bot account**, generate a token (User Settings → Applications → Access Token), and add a webhook in each repository — Settings → Webhooks → Add Webhook → Gogs:
+**Create a bot account**, generate a token (User Settings → Applications → Access Token), and add a webhook in each repository — Settings → Webhooks → Add Webhook → **Gogs**:
 
 | Field | Value |
 |---|---|
 | Payload URL | `<public URL>/hooks/gogs` |
 | Content type | `application/json` |
 | Secret | random string |
-| Trigger | Push events · Pull request events |
+| Trigger | Custom events... |
+
+Under **Repository events** check **Push**. Under **Pull request events** check **Modification** and **Synchronized**. Alternatively, select **All events**.
 
 **OAuth2** (optional) — requires admin: Site Administration → OAuth2 Applications, with Redirect URI `<public URL>/auth/callback`.
 
