@@ -4,7 +4,7 @@ gciwog ships as a single static binary and as a Docker image. Both include the w
 
 ## 1. Get gciwog
 
-**Using Docker Compose (Recommended) **
+**Using Docker Compose (Recommended)**
 
 ```sh
 curl -O https://raw.githubusercontent.com/cl8dep/gciwog/main/compose-example.yml
