@@ -92,6 +92,8 @@ github:
 
 Under **Repository events** check **Push**. Under **Pull request events** check **Modification** and **Synchronized**. Alternatively, select **All events** — gciwog ignores events it does not handle.
 
+![Forgejo/Gitea custom events](forgejo-webhook-custom-events.png)
+
 > Gitea v28+ blocks deliveries to private IPs. If gciwog is on the same host, start Gitea with `GITEA__security__ALLOWED_HOST_LIST=<gciwog-ip>`, or `GITEA__webhook__EGRESS_MODE=lax` for development only.
 
 **OAuth2** (optional) — Settings → Applications → OAuth2 Applications → Create, with Redirect URI `<public URL>/auth/callback`.
@@ -123,6 +125,8 @@ Setup is identical to Forgejo except Gogs does not have per-scope tokens (the to
 | Trigger | Custom events... |
 
 Under **Repository events** check **Push**. Under **Pull request events** check **Modification** and **Synchronized**. Alternatively, select **All events**.
+
+![Gogs custom events](gogs-webhook-custom-events.png)
 
 **OAuth2** (optional) — requires admin: Site Administration → OAuth2 Applications, with Redirect URI `<public URL>/auth/callback`.
 
