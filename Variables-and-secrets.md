@@ -3,7 +3,7 @@
 Admins define CI variables and secrets in gciwog's UI, and gciwog injects them into every job they apply to. Use them for values that should not live in `.gitlab-ci.yml`, such as registry URLs, deploy targets and tokens.
 
 - A **variable** is stored in plain text. Admins can read its value in the UI.
-- A **secret** is encrypted at rest, masked in job logs, and never returned by the API or shown in the UI. Secrets need a [secret key](#secret-key).
+- A **secret** is encrypted at rest, masked in job logs, and never returned by the API or shown in the UI. Secrets need a [secret key](Configuration#secret-key) in the settings file.
 
 Only users listed in `admins` can see or change variables and secrets.
 
@@ -74,33 +74,6 @@ deploy:
 ## Keys
 
 Keys must look like shell variable names: letters, digits and `_`, not starting with a digit. `CI` and keys starting with `CI_` are rejected.
-
-## Secret key
-
-Secrets are encrypted with AES-256-GCM using a 32-byte key, written as 64 hex characters. Generate one with:
-
-```sh
-openssl rand -hex 32
-```
-
-Set it in one of two ways, not both:
-
-| YAML field | Environment variable | Value |
-|---|---|---|
-| `secret_key` | `SECRET_KEY` | The hex key |
-| `secret_key_file` | `SECRET_KEY_FILE` | Path to a file that holds only the hex key. `chmod 600` it; gciwog warns when other users can read it. |
-
-With neither, secrets are disabled: creating one fails and plain variables keep working.
-
-gciwog refuses to start when:
-
-- both are set;
-- the key is not 64 hex characters;
-- the key file is missing, unreadable or empty;
-- stored secrets exist and there is no key;
-- the key cannot decrypt a stored secret, for example after a key change.
-
-Back up the key together with the database. Without it, stored secrets cannot be recovered. There is no key rotation yet: to change the key, delete the secrets, change the key, and create them again.
 
 ## Security
 

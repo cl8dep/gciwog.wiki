@@ -80,7 +80,7 @@ Each variable is the fallback for the corresponding YAML field. `PUBLIC_URL` and
 | `SECRET_KEY` | `secret_key` | 32-byte key, hex-encoded, that encrypts CI secrets. Generate with `openssl rand -hex 32`. |
 | `SECRET_KEY_FILE` | `secret_key_file` | Path to a file holding the key, instead of `SECRET_KEY`. Set one or the other. |
 
-Without a key, secrets are disabled. gciwog refuses to start when the key is invalid or cannot decrypt stored secrets. See [[Variables and secrets#secret-key]].
+Without a key, secrets are disabled. gciwog refuses to start when the key is invalid or cannot decrypt stored secrets. See [Secret key](#secret-key).
 
 ### GitHub
 
@@ -123,6 +123,33 @@ Without a key, secrets are disabled. gciwog refuses to start when the key is inv
 | `BITBUCKET_CLIENT_SECRET` | OAuth2 consumer secret. |
 
 Each forge handles only the webhooks sent to its own path (`/hooks/github`, `/hooks/forgejo`, `/hooks/gogs`, `/hooks/bitbucket`).
+
+## Secret key
+
+[[Variables and secrets]] marked as secrets are encrypted with AES-256-GCM using a 32-byte key, written as 64 hex characters. Generate one with:
+
+```sh
+openssl rand -hex 32
+```
+
+Set it in one of two ways, not both:
+
+| YAML field | Environment variable | Value |
+|---|---|---|
+| `secret_key` | `SECRET_KEY` | The hex key |
+| `secret_key_file` | `SECRET_KEY_FILE` | Path to a file that holds only the hex key. `chmod 600` it; gciwog warns when other users can read it. |
+
+With neither, secrets are disabled: creating one fails and plain variables keep working.
+
+gciwog refuses to start when:
+
+- both are set;
+- the key is not 64 hex characters;
+- the key file is missing, unreadable or empty;
+- stored secrets exist and there is no key;
+- the key cannot decrypt a stored secret, for example after a key change.
+
+Back up the key together with the database. Without it, stored secrets cannot be recovered. There is no key rotation yet: to change the key, delete the secrets, change the key, and create them again.
 
 ## Access control
 
