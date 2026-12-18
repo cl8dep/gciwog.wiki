@@ -30,6 +30,8 @@ retention:
 admins:
   - your-forge-login
 
+read_only: false   # env: READ_ONLY
+
 # github:
 #   app_id: ""
 #   app_key: /run/secrets/github-app.pem
@@ -79,6 +81,7 @@ Each variable is the fallback for the corresponding YAML field. `PUBLIC_URL` and
 | `PUBLIC_URL` | `public_url` | URL people and forges use to reach gciwog — webhook callbacks, commit status links, the URL given to runners. Defaults to `http://localhost<addr>`. |
 | `SECRET_KEY` | `secret_key` | 32-byte key, hex-encoded, that encrypts CI secrets. Generate with `openssl rand -hex 32`. |
 | `SECRET_KEY_FILE` | `secret_key_file` | Path to a file holding the key, instead of `SECRET_KEY`. Set one or the other. |
+| `READ_ONLY` | `read_only` | `true` makes the instance [read-only](#read-only-mode). |
 
 Without a key, secrets are disabled. gciwog refuses to start when the key is invalid or cannot decrypt stored secrets. See [Secret key](#secret-key).
 
@@ -162,6 +165,15 @@ With OAuth2 configured, people sign in with any connected forge. gciwog reads th
 | Listed in `admins` | Everything in every repository, plus runner management |
 
 Sessions last 8 hours. A permission change on the forge applies at the next sign in. Without OAuth2 credentials, gciwog runs in local mode (see [[Installation]]).
+
+### Read-only mode
+
+With `read_only: true`, gciwog serves a public CI for open source repositories: anyone sees pipelines, jobs, logs and artifacts of every repository without signing in, and nothing can be changed.
+
+- The API rejects every request that is not a `GET`, and admin pages (runners, deliveries, server logs, forges, variables and secrets) are closed to everyone. Sign in is ignored, admins included.
+- Webhooks and runners keep working, so pipelines still run.
+- To change settings, restart without `read_only`.
+- Logs and artifacts become public: secrets are masked in logs, but a job that prints them some other way exposes them.
 
 ## Database
 
