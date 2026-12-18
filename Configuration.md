@@ -16,8 +16,13 @@ public_url: https://ci.example.com   # env: PUBLIC_URL
 database: data/gciwog.db             # SQLite path, or postgres://...
 artifacts_dir: data/artifacts
 
+logging:
+  level: info   # debug | info | warn | error
+
 retention:
-  logs_days: 30   # 0 keeps logs forever
+  runner_log_days: 30   # 0 keeps runner job logs forever
+  delivery_days: 30     # 0 keeps webhook delivery records forever
+  server_log_days: 30   # 0 keeps server log entries forever
 
 admins:
   - your-forge-login
