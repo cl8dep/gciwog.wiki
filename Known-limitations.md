@@ -10,7 +10,7 @@ Legend: ✅ supported · ⚠️ partial · ❌ not supported
 |---|---|---|---|
 | `stages` | ✅ | ✅ | |
 | `variables` (top-level) | ✅ | ✅ | |
-| `variables:expand: false`, `options:` | ✅ | ⚠️ | Accepted; variables always expand and `options` is not enforced |
+| `variables:expand: false`, `options:` | ✅ | ✅ | |
 | `workflow:rules`, `name`, `auto_cancel` | ✅ | ✅ | |
 | `default:` (image, services, cache, scripts, artifacts, tags, timeout, interruptible) | ✅ | ✅ | |
 | `default:retry` | ✅ | ❌ | Planned (see [#29](https://github.com/cl8dep/gciwog/issues/29)) |
@@ -104,8 +104,8 @@ Legend: ✅ supported · ⚠️ partial · ❌ not supported
 | Pull request / merge request | ✅ | ✅ | |
 | `trigger:project`, `include`, `strategy`, `forward` (child pipelines) | ✅ | ✅ | |
 | Scheduled pipelines | ✅ | ❌ | Planned (see [#25](https://github.com/cl8dep/gciwog/issues/25)) |
-| API trigger | ✅ | ❌ | Planned (see [#42](https://github.com/cl8dep/gciwog/issues/42)) |
-| Manual pipeline from UI | ✅ | ❌ | Planned (see [#43](https://github.com/cl8dep/gciwog/issues/43)) |
+| API trigger | ✅ | ❌ | Planned (see [#43](https://github.com/cl8dep/gciwog/issues/43)) |
+| Manual pipeline from UI | ✅ | ✅ | See [Pipelines](Pipelines#running-a-pipeline-by-hand) |
 | Fork PR | ✅ | ❌ | Planned (see [#24](https://github.com/cl8dep/gciwog/issues/24)). Requires an approval policy to avoid running untrusted code on privileged runners |
 | Merge result pipeline | ✅ | ❌ | Not planned yet |
 | Merge train | ✅ | ❌ | Not planned. Very high architectural complexity; requires sequential coordination across pipelines |

@@ -33,6 +33,10 @@ Admin values also override `variables:` from `.gitlab-ci.yml`, as GitLab's proje
 
 If a key is both a variable and a secret at the same scope, the secret wins.
 
+Variables set when [running a pipeline by hand](Pipelines#running-a-pipeline-by-hand) override all of these.
+
+Secrets reach the runner as literal values, as `expand: false` variables do: a `$` in a password is not expanded.
+
 The UI shows these relations:
 
 - **Overrides**: this value replaces one from a parent scope.

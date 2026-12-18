@@ -7,6 +7,7 @@
 | Push to a branch | Branch pipeline | `push` |
 | Push of a tag | Tag pipeline, with `CI_COMMIT_TAG` and `CI_COMMIT_TAG_MESSAGE` | `push` |
 | Pull request opened, updated or reopened | Merge request pipeline | `merge_request_event` |
+| **Run pipeline** in the UI | [Manual pipeline](#running-a-pipeline-by-hand) for a branch or tag | `web` |
 | **Run** in the UI on a manual job, **Retry**, **Cancel** | Acts on an existing pipeline | |
 
 Pull requests follow GitLab's merge request semantics:
@@ -18,6 +19,23 @@ Pull requests follow GitLab's merge request semantics:
 - Pull requests from forks do not start pipelines.
 
 Commit statuses are named `gciwog/<job>` for branch pipelines and `gciwog-mr/<job>` for merge request pipelines.
+
+## Running a pipeline by hand
+
+**Pipelines → Run pipeline** starts a pipeline on the latest commit of a branch or tag, as GitLab's *Run pipeline* page does. It needs write access to the repository, and the repository must have sent gciwog at least one webhook.
+
+- Leave the branch empty to use the default branch.
+- The form lists the top-level `variables:` that have a `description`, with their default `value`. Those with `options` show a list, and the value must be one of them.
+- **Add variable** sets any other key. Pipeline variables override the file's and the [admin's](Variables-and-secrets#precedence) values, for this pipeline only.
+- Use `$CI_PIPELINE_SOURCE == "web"` in `rules` for jobs that only run by hand. If `workflow:rules` filter out the pipeline, the form says so and nothing is created.
+
+```yaml
+variables:
+  DEPLOY_ENV:
+    value: staging
+    options: [staging, production]
+    description: Where to deploy
+```
 
 ## Releases
 
@@ -63,7 +81,7 @@ gciwog accepts what is listed here and rejects anything else with an error that 
 | Keyword | Notes |
 |---|---|
 | `stages` | `.pre` and `.post` included. |
-| `variables` | Plain values, or `value` with `description`. |
+| `variables` | Plain values, or `value` with `description`, `options` and `expand`. |
 | `workflow` | `rules` (with `variables` and `auto_cancel`), `name`, `auto_cancel`. |
 | `default` | `image`, `services`, `cache`, `before_script`, `after_script`, `artifacts`, `tags`, `timeout`, `interruptible`. |
 | `include` | `local` (with wildcards), `template`, `remote`, `project` (with `ref` and `file`), `artifact` with `job` for child pipelines, `rules` and `inputs`. |
