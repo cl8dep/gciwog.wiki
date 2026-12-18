@@ -83,7 +83,7 @@ Keys must look like shell variable names: letters, digits and `_`, not starting 
 
 - Branches cannot be protected yet ([#38](https://github.com/cl8dep/gciwog/issues/38)). Anyone who can push to a repository can run a job that reads its secrets, including environment secrets, because a job chooses its own `environment:`.
 - All runners can take jobs from any repository. A secret reaches whatever runner takes the job.
-- Pull requests from forks do not start pipelines, so they never receive secrets.
+- A pull request from a fork gets secrets only when someone with write access approves its pipeline. See [Pull requests from forks](Pipelines#pull-requests-from-forks).
 - Masking hides the exact value in logs. A job can still leak a transformed value, such as base64.
 
 Give each secret the least privilege it needs, and keep secrets at the narrowest scope.

@@ -16,7 +16,7 @@ Pull requests follow GitLab's merge request semantics:
 - Merge request pipelines get the `CI_MERGE_REQUEST_*` variables (IID, title, source and target branches, target commit, labels, draft) and no `CI_COMMIT_BRANCH`.
 - Branch pipelines get `CI_OPEN_MERGE_REQUESTS` when the branch has open pull requests, so the usual `workflow:rules` that avoid duplicate pipelines work.
 - `rules:changes` in a merge request pipeline compares against the target branch.
-- Pull requests from forks do not start pipelines.
+- Pull requests from forks follow the [fork policy](#pull-requests-from-forks).
 
 Commit statuses are named `gciwog/<job>` for branch pipelines and `gciwog-mr/<job>` for merge request pipelines.
 
@@ -36,6 +36,21 @@ variables:
     options: [staging, production]
     description: Where to deploy
 ```
+
+## Pull requests from forks
+
+A pull request from a fork runs code written by someone outside the repository. The fork policy decides what happens. Admins set it in **Settings** of a forge (Admin → Forges), an organization (Admin → Organizations) or a repository (its **Settings** tab). Each level inherits from the one above.
+
+| Policy | What a fork's pull request does |
+|---|---|
+| **Never** (default) | Nothing: no pipeline. |
+| **Approval** | Creates a pipeline that waits, without reading anything from the fork. Someone with write access reviews the changes and clicks **Approve and run**. Only then does gciwog read the fork's `.gitlab-ci.yml`, and the jobs get the repository's variables and secrets. |
+| **Always** | Runs at once, with no variables or secrets from the admin, and its trigger jobs cannot start other projects' pipelines. |
+
+- Each push to the pull request makes a new pipeline, which waits for its own approval.
+- Waiting pipelines report a pending `gciwog-mr` status on the pull request. If the rules leave no job once approved (jobs without `rules` only run in branch pipelines), the pipeline is skipped, not failed.
+- `CI_MERGE_REQUEST_SOURCE_PROJECT_PATH` is the fork. Runners fetch the commit from the repository's `refs/pull/<n>/head`.
+- GitHub, Forgejo, Gitea and Gogs support it. Bitbucket keeps a fork's commits out of the destination repository, so its fork pull requests still do not run.
 
 ## Releases
 

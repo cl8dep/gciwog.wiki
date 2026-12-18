@@ -106,7 +106,7 @@ Legend: ✅ supported · ⚠️ partial · ❌ not supported
 | Scheduled pipelines | ✅ | ❌ | Planned (see [#25](https://github.com/cl8dep/gciwog/issues/25)) |
 | API trigger | ✅ | ❌ | Planned (see [#43](https://github.com/cl8dep/gciwog/issues/43)) |
 | Manual pipeline from UI | ✅ | ✅ | See [Pipelines](Pipelines#running-a-pipeline-by-hand) |
-| Fork PR | ✅ | ❌ | Planned (see [#24](https://github.com/cl8dep/gciwog/issues/24)). Requires an approval policy to avoid running untrusted code on privileged runners |
+| Fork PR | ✅ | ✅ | Per [fork policy](Pipelines#pull-requests-from-forks). Not on Bitbucket |
 | Merge result pipeline | ✅ | ❌ | Not planned yet |
 | Merge train | ✅ | ❌ | Not planned. Very high architectural complexity; requires sequential coordination across pipelines |
 
@@ -130,7 +130,7 @@ Legend: ✅ supported · ⚠️ partial · ❌ not supported
 | Instance runners | ✅ | ✅ | All runners behave as instance runners |
 | Group / project runners | ✅ | ❌ | Not planned. No scope distinction; all runners can pick jobs from any repository |
 | Runner pause and per-runner job limit from UI | ✅ | ❌ | Planned (see [#41](https://github.com/cl8dep/gciwog/issues/41)). For now use `concurrent` and `limit` in the runner's `config.toml` |
-| Fork PR isolation / approval policy | ✅ | ❌ | Planned (see [#24](https://github.com/cl8dep/gciwog/issues/24)) |
+| Fork PR isolation / approval policy | ✅ | ✅ | Unapproved fork pipelines share runners and caches with the rest |
 
 ## Forges
 
