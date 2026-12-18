@@ -9,8 +9,8 @@ gciwog ships as a single static binary and as a Docker image. Both include the w
 ```sh
 curl -O https://raw.githubusercontent.com/cl8dep/gciwog/main/compose-example.yml
 curl -O https://raw.githubusercontent.com/cl8dep/gciwog/main/gciwog-example.yaml
-cp compose-example.yml compose.yml
-cp gciwog-example.yaml gciwog.yaml
+mv compose-example.yml compose.yml
+mv gciwog-example.yaml gciwog.yaml
 ```
 
 **Binary**
