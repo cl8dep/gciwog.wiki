@@ -17,6 +17,7 @@ A push or pull request arrives as a webhook. gciwog reads `.gitlab-ci.yml` at th
 
 - [[Installation]] — get gciwog running and connected to your forge (Docker Compose, binary, or source)
 - [[Configuration]] — settings file and environment variables
+- [[Variables and secrets]] — CI variables and encrypted secrets per forge, organization, repository and environment
 - [[Runners]] — register `gitlab-runner` and route jobs with tags
 - [[Pipelines]] — supported `.gitlab-ci.yml` keywords and pipeline behavior
 - [[Known limitations]] — what is not yet implemented

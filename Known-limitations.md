@@ -77,7 +77,7 @@ Legend: ✅ supported · ⚠️ partial · ❌ not supported
 
 | Feature | GitLab CI | gciwog | Notes |
 |---|---|---|---|
-| `environment:name`, `url`, `action` | ✅ | ⚠️ | Injects `CI_ENVIRONMENT_*` variables only; deployments are not tracked or shown |
+| `environment:name`, `url`, `action` | ✅ | ⚠️ | Injects `CI_ENVIRONMENT_*` variables and selects environment-scoped variables; deployments are not tracked or shown |
 | `environment:on_stop`, `auto_stop_in`, `deployment_tier`, `kubernetes` | ✅ | ❌ | Not planned |
 
 ## Release
@@ -115,10 +115,10 @@ Legend: ✅ supported · ⚠️ partial · ❌ not supported
 | Feature | GitLab CI | gciwog | Notes |
 |---|---|---|---|
 | Predefined `CI_*` variables | ✅ | ✅ | |
-| Project and group variables | ✅ | ❌ | Planned (see [#22](https://github.com/cl8dep/gciwog/issues/22)). Until then, secrets must be set in the runner's `config.toml` |
-| Instance-level variables | ✅ | ❌ | Not planned |
-| Masked variables | ✅ | ❌ | Planned as part of [#22](https://github.com/cl8dep/gciwog/issues/22) |
-| Protected variables | ✅ | ❌ | Planned as part of [#38](https://github.com/cl8dep/gciwog/issues/38) (protected branches) |
+| Project and group variables | ✅ | ✅ | Forge, organization, repository and environment scopes, managed by admins. See [[Variables and secrets]] |
+| Instance-level variables | ✅ | ⚠️ | Forge-level variables apply to every repository on one forge |
+| Masked variables | ✅ | ⚠️ | Secrets are encrypted and masked; plain variables cannot be masked |
+| Protected variables | ✅ | ❌ | Planned as part of [#38](https://github.com/cl8dep/gciwog/issues/38) (protected branches). Until then, anyone who can push can read a repository's secrets |
 | `secrets:` (Vault, GCP, AWS) | ✅ | ❌ | Not planned short-term (see [discussion #28](https://github.com/cl8dep/gciwog/discussions/28)) |
 | `id_tokens` (OIDC JWT) | ✅ | ❌ | Not planned short-term (see [discussion #28](https://github.com/cl8dep/gciwog/discussions/28)) |
 

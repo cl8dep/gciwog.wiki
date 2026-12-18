@@ -94,7 +94,7 @@ YAML anchors, `extends`, `!reference` and hidden jobs (`.name`) work as in GitLa
 | `timeout` | |
 | `interruptible` | Used by auto-cancel. |
 | `inherit` | `default` and `variables`. |
-| `environment` | Sets the `CI_ENVIRONMENT_*` variables only. |
+| `environment` | Sets the `CI_ENVIRONMENT_*` variables and selects the repository's [environment-scoped variables](Variables-and-secrets#environments). |
 | `release` | `tag_name`, `tag_message`, `name`, `description`, `ref`, `assets:links`. See [Releases](#releases). |
 | `trigger` | Child pipelines (`include`) and multi-project pipelines (`project`, `branch`), with `strategy: depend` and `forward`. |
 

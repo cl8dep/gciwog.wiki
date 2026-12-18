@@ -16,6 +16,9 @@ public_url: https://ci.example.com   # env: PUBLIC_URL
 database: data/gciwog.db             # SQLite path, or postgres://...
 artifacts_dir: data/artifacts
 
+secret_key: ""        # env: SECRET_KEY, 64 hex chars; encrypts CI secrets
+secret_key_file: ""   # env: SECRET_KEY_FILE, file holding the key instead
+
 logging:
   level: info   # debug | info | warn | error
 
@@ -74,6 +77,10 @@ Each variable is the fallback for the corresponding YAML field. `PUBLIC_URL` and
 | Variable | YAML field | Description |
 |---|---|---|
 | `PUBLIC_URL` | `public_url` | URL people and forges use to reach gciwog — webhook callbacks, commit status links, the URL given to runners. Defaults to `http://localhost<addr>`. |
+| `SECRET_KEY` | `secret_key` | 32-byte key, hex-encoded, that encrypts CI secrets. Generate with `openssl rand -hex 32`. |
+| `SECRET_KEY_FILE` | `secret_key_file` | Path to a file holding the key, instead of `SECRET_KEY`. Set one or the other. |
+
+Without a key, secrets are disabled. gciwog refuses to start when the key is invalid or cannot decrypt stored secrets. See [[Variables and secrets#secret-key]].
 
 ### GitHub
 
@@ -133,4 +140,4 @@ Sessions last 8 hours. A permission change on the forge applies at the next sign
 
 SQLite needs no extra setup and suits a single server. PostgreSQL suits larger installs or when you need live backups. The schema is created and migrated on start.
 
-To back up: copy the SQLite file while gciwog is stopped, or run `sqlite3 data/gciwog.db ".backup backup.db"`. Also back up `artifacts_dir`.
+To back up: copy the SQLite file while gciwog is stopped, or run `sqlite3 data/gciwog.db ".backup backup.db"`. Also back up `artifacts_dir`, and the secret key: without it, stored secrets cannot be recovered.

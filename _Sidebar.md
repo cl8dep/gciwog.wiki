@@ -3,6 +3,7 @@
 - [[Why gciwog]]
 - [[Installation]]
 - [[Configuration]]
+- [[Variables and secrets]]
 - [[Runners]]
 - [[Pipelines]]
 - [[Known limitations]]
