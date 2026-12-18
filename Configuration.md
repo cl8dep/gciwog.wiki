@@ -152,7 +152,7 @@ gciwog refuses to start when:
 - stored secrets exist and there is no key;
 - the key cannot decrypt a stored secret, for example after a key change.
 
-Back up the key together with the database. Without it, stored secrets cannot be recovered. There is no key rotation yet: to change the key, delete the secrets, change the key, and create them again.
+The key also encrypts the key that signs jobs' [ID tokens](Variables-and-secrets#id-tokens-oidc). Back up the key together with the database. Without it, stored secrets and the token signing key cannot be recovered. There is no key rotation yet: to change the key, delete the secrets, change the key, and create them again.
 
 ## Access control
 

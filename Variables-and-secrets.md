@@ -79,11 +79,40 @@ deploy:
 
 Keys must look like shell variable names: letters, digits and `_`, not starting with a digit. `CI` and keys starting with `CI_` are rejected.
 
+## ID tokens (OIDC)
+
+Instead of storing a cloud key as a secret, a job can ask for an OpenID Connect ID token and exchange it for short-lived credentials: workload identity federation on GCP, `AssumeRoleWithWebIdentity` on AWS, federated credentials on Azure, JWT auth on Vault. gciwog is the identity provider, as GitLab is:
+
+```yaml
+deploy:
+  id_tokens:
+    AWS_TOKEN:
+      aud: sts.amazonaws.com
+  script:
+    - >
+      aws sts assume-role-with-web-identity --role-arn "$ROLE_ARN"
+      --role-session-name "gciwog-$CI_JOB_ID" --web-identity-token "$AWS_TOKEN"
+```
+
+Each `id_tokens` entry becomes a masked variable holding a signed JWT with the `aud` given (a string or a list). `default:id_tokens` applies to every job, and a job's own `id_tokens` replace it.
+
+**Set up the cloud.** Register gciwog as an OIDC provider with issuer URL = `public_url`. The cloud fetches `<public_url>/.well-known/openid-configuration` and the keys at `<public_url>/oauth/discovery/keys`, so gciwog must be reachable from the internet over HTTPS. Then trust tokens by their claims, for example `sub` = `project_path:acme/app:ref_type:branch:ref:main`.
+
+**Claims.** The same names as GitLab's: `sub`, `aud`, `project_path`, `namespace_path`, `ref`, `ref_type` (`branch` or `tag`), `ref_path`, `ref_protected` (always `"false"`), `sha`, `pipeline_id`, `pipeline_source`, `job_id`, `environment`, `user_login`, `user_id`, `runner_id`, `runner_environment` (`self-hosted`), `ci_config_ref_uri`. A token is valid for the job's timeout plus five minutes.
+
+**Requirements and limits.**
+
+- `secret_key` is required: the signing key is created on first start and stored encrypted with it. A job that asks for tokens without it fails and says so.
+- The signing key is never rotated. If it is lost with the `secret_key`, every cloud must be set up again with the new keys.
+- Pipelines from forks get no tokens, even approved: a fork's branch called `main` would otherwise pass for this repository's `main`.
+- Branches cannot be protected yet ([#38](https://github.com/cl8dep/gciwog/issues/38)), so trust a branch only if the forge limits who can push to it. A trust condition on `ref_protected` never matches.
+
 ## Security
 
 - Branches cannot be protected yet ([#38](https://github.com/cl8dep/gciwog/issues/38)). Anyone who can push to a repository can run a job that reads its secrets, including environment secrets, because a job chooses its own `environment:`.
 - All runners can take jobs from any repository. A secret reaches whatever runner takes the job.
 - A pull request from a fork gets secrets only when someone with write access approves its pipeline. See [Pull requests from forks](Pipelines#pull-requests-from-forks).
+- ID tokens are a better fit than stored secrets for clouds: see [ID tokens](#id-tokens-oidc).
 - Masking hides the exact value in logs. A job can still leak a transformed value, such as base64.
 
 Give each secret the least privilege it needs, and keep secrets at the narrowest scope.

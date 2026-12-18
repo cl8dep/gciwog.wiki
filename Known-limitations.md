@@ -14,7 +14,7 @@ Legend: ✅ supported · ⚠️ partial · ❌ not supported
 | `workflow:rules`, `name`, `auto_cancel` | ✅ | ✅ | |
 | `default:` (image, services, cache, scripts, artifacts, tags, timeout, interruptible) | ✅ | ✅ | |
 | `default:retry` | ✅ | ❌ | Planned (see [#29](https://github.com/cl8dep/gciwog/issues/29)) |
-| `default:id_tokens` | ✅ | ❌ | Not planned. Depends on `secrets:` and an identity provider (see [discussion #28](https://github.com/cl8dep/gciwog/discussions/28)) |
+| `default:id_tokens` | ✅ | ✅ | |
 
 ## Job keywords
 
@@ -33,7 +33,8 @@ Legend: ✅ supported · ⚠️ partial · ❌ not supported
 | `resource_group` | ✅ | ✅ | |
 | `coverage` | ✅ | ❌ | Planned (see [#33](https://github.com/cl8dep/gciwog/issues/33)) |
 | `pages` | ✅ | ❌ | Not planned. Requires built-in static site hosting |
-| `secrets:`, `id_tokens:` | ✅ | ❌ | Not planned short-term (see [discussion #28](https://github.com/cl8dep/gciwog/discussions/28)). Without this, Vault, GCP and AWS secrets cannot be fetched from the pipeline |
+| `id_tokens:` | ✅ | ✅ | See [ID tokens](Variables-and-secrets#id-tokens-oidc). Not for pipelines from forks; `ref_protected` is always false |
+| `secrets:` | ✅ | ❌ | Not planned short-term. A job can fetch them itself with an ID token |
 | `manual_confirmation` | ✅ | ❌ | Planned (see [#34](https://github.com/cl8dep/gciwog/issues/34)) |
 | `run` (Step Runner) | ✅ | ❌ | Not planned. Requires GitLab's separate Step Runner binary |
 | `hooks:pre_get_sources_script` | ✅ | ❌ | Not planned |
@@ -120,7 +121,7 @@ Legend: ✅ supported · ⚠️ partial · ❌ not supported
 | Masked variables | ✅ | ⚠️ | Secrets are encrypted and masked; plain variables cannot be masked |
 | Protected variables | ✅ | ❌ | Planned as part of [#38](https://github.com/cl8dep/gciwog/issues/38) (protected branches). Until then, anyone who can push can read a repository's secrets |
 | `secrets:` (Vault, GCP, AWS) | ✅ | ❌ | Not planned short-term (see [discussion #28](https://github.com/cl8dep/gciwog/discussions/28)) |
-| `id_tokens` (OIDC JWT) | ✅ | ❌ | Not planned short-term (see [discussion #28](https://github.com/cl8dep/gciwog/discussions/28)) |
+| `id_tokens` (OIDC JWT) | ✅ | ✅ | gciwog is the identity provider. See [ID tokens](Variables-and-secrets#id-tokens-oidc) |
 
 ## Runners
 
