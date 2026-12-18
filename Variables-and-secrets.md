@@ -13,8 +13,8 @@ Each variable or secret belongs to one scope:
 
 | Scope | Applies to | Where to manage it |
 |---|---|---|
-| Forge | Every repository on that forge | Admin → Forges → Variables |
-| Organization | Every repository in that organization | Admin → Organizations → Variables |
+| Forge | Every repository on that forge | Admin → Forges → Settings → Variables tab |
+| Organization | Every repository in that organization | Admin → Organizations → Settings → Variables tab |
 | Repository | That repository | Admin → Repositories → Settings → Variables tab |
 | Environment | Jobs of that repository whose `environment:` matches | Admin → Repositories → Settings → Environments tab → expand the environment |
 

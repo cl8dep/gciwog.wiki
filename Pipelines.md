@@ -39,7 +39,7 @@ variables:
 
 ## Pull requests from forks
 
-A pull request from a fork runs code written by someone outside the repository. The fork policy decides what happens. Admins set it in **Settings** of a forge (Admin → Forges), an organization (Admin → Organizations) or a repository (its **Settings** tab). Each level inherits from the one above.
+A pull request from a fork runs code written by someone outside the repository. The fork policy decides what happens. Admins set it in the **Settings** tab of a forge, an organization or a repository (Admin → Forges, Organizations or Repositories → **Settings**). Each level inherits from the one above.
 
 | Policy | What a fork's pull request does |
 |---|---|
