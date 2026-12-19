@@ -26,15 +26,15 @@ Legend: ✅ supported · ⚠️ partial · ❌ not supported
 | `allow_failure`, `timeout`, `retry`, `retry:when` | ✅ | ✅ | |
 | `variables` (job-level), `inherit` | ✅ | ✅ | |
 | `needs`, `needs:artifacts` | ✅ | ✅ | |
-| `needs:pipeline:job` | ✅ | ❌ | Planned (see [#31](https://github.com/cl8dep/gciwog/issues/31)) |
-| `needs:project` | ✅ | ❌ | Not planned. Requires forge-specific artifact APIs with no uniform interface across GitHub, Forgejo and Bitbucket |
+| `needs:pipeline:job` | ✅ | ✅ | Child pipelines only, within the same parent-child hierarchy. See [Pipelines](Pipelines#needs-on-other-pipelines-and-projects) |
+| `needs:project` | ✅ | ⚠️ | Only the latest successful push pipeline of the ref. The author must have signed in to gciwog. See [Pipelines](Pipelines#needs-on-other-pipelines-and-projects) |
 | `dependencies`, `interruptible` | ✅ | ✅ | |
 | `resource_group` | ✅ | ✅ | |
 | `coverage` | ✅ | ❌ | Planned (see [#34](https://github.com/cl8dep/gciwog/issues/34)) |
 | `pages` | ✅ | ❌ | Not planned. Requires built-in static site hosting |
 | `id_tokens:` | ✅ | ✅ | See [ID tokens](Variables-and-secrets#id-tokens-oidc). Not for pipelines from forks; `ref_protected` is always false |
 | `secrets:` | ✅ | ❌ | Not planned short-term. A job can fetch them itself with an ID token |
-| `manual_confirmation` | ✅ | ❌ | Planned (see [#33](https://github.com/cl8dep/gciwog/issues/33)) |
+| `manual_confirmation` | ✅ | ✅ | Not allowed in `default:` |
 | `run` (Step Runner) | ✅ | ❌ | Not planned. Requires GitLab's separate Step Runner binary |
 | `hooks:pre_get_sources_script` | ✅ | ❌ | Not planned |
 | `identity`, `dast_configuration` | ✅ | ❌ | Not planned. GitLab SaaS-specific integrations |
@@ -76,7 +76,7 @@ Legend: ✅ supported · ⚠️ partial · ❌ not supported
 | `artifacts:reports:api_fuzzing`, `coverage_fuzzing` | ✅ | ⚠️ | Not rendered. Planned (see [#110](https://github.com/cl8dep/gciwog/issues/110)) |
 | `artifacts:reports:load_performance` | ✅ | ⚠️ | Not rendered. Planned (see [#53](https://github.com/cl8dep/gciwog/issues/53)) |
 | `artifacts:reports:accessibility` | ✅ | ⚠️ | Not rendered. Planned (see [#54](https://github.com/cl8dep/gciwog/issues/54)) |
-| `artifacts:reports:cyclonedx` | ✅ | ⚠️ | Not rendered. Planned (see [#56](https://github.com/cl8dep/gciwog/issues/56)) |
+| `artifacts:reports:cyclonedx` | ✅ | ⚠️ | Pipeline Licenses tab. Licenses are only what the SBOM carries; see [[Known limits]] |
 | `artifacts:reports:requirements` | ✅ | ⚠️ | Not rendered. Planned (see [#57](https://github.com/cl8dep/gciwog/issues/57)) |
 | `artifacts:reports:license_scanning` | ❌ | ❌ | Removed by GitLab |
 | `artifacts:access`, `public` | ✅ | ❌ | Accepted and ignored. Not planned. Requires protected branches and per-project roles |
@@ -116,7 +116,7 @@ Legend: ✅ supported · ⚠️ partial · ❌ not supported
 |---|---|---|---|
 | Push to branch / tag | ✅ | ✅ | |
 | Pull request / merge request | ✅ | ✅ | |
-| `trigger:project`, `include`, `strategy`, `forward` (child pipelines) | ✅ | ✅ | |
+| `trigger:project`, `include`, `strategy`, `forward` (child pipelines) | ✅ | ✅ | With sign in, `trigger:project` needs the author's read access to the target. See [[Known limits]] |
 | Scheduled pipelines (cron) | ✅ | ❌ | Planned (see [#25](https://github.com/cl8dep/gciwog/issues/25)) |
 | API trigger | ✅ | ❌ | Planned (see [#43](https://github.com/cl8dep/gciwog/issues/43)) |
 | Manual pipeline from UI | ✅ | ✅ | See [Pipelines](Pipelines#running-a-pipeline-by-hand) |
@@ -183,5 +183,5 @@ See [[Known limits]].
 | Feature | GitLab CI | gciwog | Notes |
 |---|---|---|---|
 | 8-hour sessions; forge permissions cached | ✅ | ⚠️ | A permission revoked on the forge still applies in gciwog until the session expires |
-| Admins configured in the settings file | ✅ | ⚠️ | No UI to manage them |
+| Admins configured in the settings file | ✅ | ⚠️ | No UI to manage them. Entries are `forge:login`. See [[Configuration]] |
 | Local mode (no sign-in) | — | ⚠️ | Accepts requests from the same machine only; does not work from the Docker image |
