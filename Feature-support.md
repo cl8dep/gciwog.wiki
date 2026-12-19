@@ -43,7 +43,8 @@ Legend: ✅ supported · ⚠️ partial · ❌ not supported
 
 | Feature | GitLab CI | gciwog | Notes |
 |---|---|---|---|
-| `rules:if`, `changes`, `exists`, `when`, `allow_failure`, `variables`, `interruptible` | ✅ | ✅ | |
+| `rules:if`, `changes`, `exists`, `when`, `start_in`, `allow_failure`, `variables` | ✅ | ✅ | |
+| `rules:interruptible` | ✅ | ❌ | Rejected with an error |
 | `rules:needs` | ✅ | ❌ | Not planned |
 | `only` / `except` | ✅ | ✅ | |
 
@@ -92,7 +93,7 @@ Legend: ✅ supported · ⚠️ partial · ❌ not supported
 | Feature | GitLab CI | gciwog | Notes |
 |---|---|---|---|
 | `environment:name`, `url`, `action` | ✅ | ⚠️ | Injects `CI_ENVIRONMENT_*` variables and selects environment-scoped variables; deployments are not tracked or shown |
-| `environment:on_stop`, `auto_stop_in`, `deployment_tier`, `kubernetes` | ✅ | ❌ | Not planned |
+| `environment:on_stop`, `auto_stop_in`, `deployment_tier`, `kubernetes` | ✅ | ❌ | Accepted and ignored. Not planned |
 
 ## Release
 
@@ -118,7 +119,7 @@ Legend: ✅ supported · ⚠️ partial · ❌ not supported
 | Pull request / merge request | ✅ | ✅ | |
 | `trigger:project`, `include`, `strategy`, `forward` (child pipelines) | ✅ | ✅ | With sign in, `trigger:project` needs the author's read access to the target. See [[Known limits]] |
 | Scheduled pipelines (cron) | ✅ | ❌ | Planned (see [#25](https://github.com/cl8dep/gciwog/issues/25)) |
-| API trigger | ✅ | ❌ | Planned (see [#43](https://github.com/cl8dep/gciwog/issues/43)) |
+| API trigger | ✅ | ⚠️ | Trigger tokens per repository and `POST /api/v1/trigger/pipeline` only. No rate limiting. See [Pipelines](Pipelines#trigger-tokens) |
 | Manual pipeline from UI | ✅ | ✅ | See [Pipelines](Pipelines#running-a-pipeline-by-hand) |
 | Fork PR | ✅ | ✅ | Per [fork policy](Pipelines#pull-requests-from-forks). Forgejo AGit pull requests count as forks. Not on Bitbucket |
 | Merge result pipeline | ✅ | ❌ | Not planned yet |
@@ -152,7 +153,7 @@ Legend: ✅ supported · ⚠️ partial · ❌ not supported
 | Forge | GitLab CI | gciwog | Notes |
 |---|---|---|---|
 | GitHub | ✅ | ✅ | |
-| Forgejo / Gogs | — | ✅ | |
+| Forgejo / Gitea / Gogs | — | ✅ | |
 | Bitbucket Cloud | — | ✅ | |
 | SHA-256 repositories | ⚠️ | ✅ | Runners clone them with the repository's object format |
 | GitLab (as a forge) | ✅ | ❌ | Not planned. gciwog uses GitLab CI syntax but cannot use GitLab as the forge |
@@ -184,4 +185,4 @@ See [[Known limits]].
 |---|---|---|---|
 | 8-hour sessions; forge permissions cached | ✅ | ⚠️ | A permission revoked on the forge still applies in gciwog until the session expires |
 | Admins configured in the settings file | ✅ | ⚠️ | No UI to manage them. Entries are `forge:login`. See [[Configuration]] |
-| Local mode (no sign-in) | — | ⚠️ | Accepts requests from the same machine only; does not work from the Docker image |
+| Open mode (no sign-in) | — | ⚠️ | Every request is an admin. See [[Configuration]] |
