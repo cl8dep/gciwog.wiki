@@ -90,18 +90,9 @@ A new commit on the same branch or pull request cancels the older pipeline, foll
 
 ## Delayed jobs
 
-`when: delayed` with `start_in` holds a job back for a while, as in GitLab:
+A job with `when: delayed` waits in the `scheduled` state. Its page shows a countdown with **Run job now**, and the Jobs page lists it in the **Scheduled** tab.
 
-```yaml
-deploy:
-  script: ./deploy.sh
-  when: delayed
-  start_in: 30 minutes
-```
-
-- `start_in` takes from 1 second to 1 week, as `30 seconds`, `10 minutes`, `1 hour` or `1h 30m`.
-- The job waits in the `scheduled` state until its time comes. Its page shows a countdown and **Run job now** starts it early. The Jobs page lists these jobs in its **Scheduled** tab.
-- The time is counted from when the jobs it needs (or the previous stage) finish, not from the start of the pipeline. Jobs after it wait until it has run.
+- The time counts from when the jobs it depends on finish, not from the start of the pipeline.
 - Retrying a delayed job that already ran starts it at once.
 
 ## Supported syntax
@@ -134,15 +125,15 @@ YAML anchors, `extends`, `!reference` and hidden jobs (`.name`) work as in GitLa
 | `rules` | `if`, `changes` (with `paths` and `compare_to`), `exists`, `when`, `allow_failure`, `variables`. |
 | `only`, `except` | `refs`, `variables`, `changes`. |
 | `when` | `on_success`, `on_failure`, `always`, `manual`, `delayed`, `never`. |
-| `start_in` | Required with `when: delayed`, valid only with it; also used when `rules:when: delayed` picks it. See [Delayed jobs](#delayed-jobs). |
+| `start_in` | See [Delayed jobs](#delayed-jobs). |
 | `allow_failure` | `true`, `false` or `exit_codes`. |
 | `needs` | `job`, `artifacts`, `optional`, `parallel:matrix`. `needs: []` starts at once. |
 | `dependencies` | |
 | `artifacts` | Paths, `exclude`, `name`, `untracked`, `when`, `expire_in`, `reports`. Downloadable from the UI; see [[Reports in the UI]] for the rendered `reports`. |
 | `cache` | Including `key:files` and `key:prefix`. |
 | `parallel` | A number or `matrix`. |
-| `retry` | `max` from 0 to 2, `when`, `exit_codes`. Also accepted under `default:`; `inherit: default: false` opts out. |
-| `resource_group` | Serializes jobs across pipelines. |
+| `retry` | `max` from 0 to 2, `when`, `exit_codes`. |
+| `resource_group` | |
 | `id_tokens` | See [ID tokens](Variables-and-secrets#id-tokens-oidc). |
 | `timeout` | |
 | `interruptible` | Used by auto-cancel. |
