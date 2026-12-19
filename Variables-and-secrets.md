@@ -33,7 +33,7 @@ Admin values also override `variables:` from `.gitlab-ci.yml`, as GitLab's proje
 
 If a key is both a variable and a secret at the same scope, the secret wins.
 
-Variables set when [running a pipeline by hand](Pipelines#running-a-pipeline-by-hand) override all of these.
+Variables set when [running a pipeline by hand](Pipelines#running-a-pipeline-by-hand) or through a [trigger token](Pipelines#trigger-tokens) override all of these.
 
 Secrets reach the runner as literal values, as `expand: false` variables do: a `$` in a password is not expanded.
 
@@ -98,7 +98,7 @@ Each `id_tokens` entry becomes a masked variable holding a signed JWT with the `
 
 **Set up the cloud.** Register gciwog as an OIDC provider with issuer URL = `public_url`. The cloud fetches `<public_url>/.well-known/openid-configuration` and the keys at `<public_url>/oauth/discovery/keys`, so gciwog must be reachable from the internet over HTTPS. Then trust tokens by their claims, for example `sub` = `project_path:acme/app:ref_type:branch:ref:main`.
 
-**Claims.** The same names as GitLab's: `sub`, `aud`, `project_path`, `namespace_path`, `ref`, `ref_type` (`branch` or `tag`), `ref_path`, `ref_protected` (always `"false"`), `sha`, `pipeline_id`, `pipeline_source`, `job_id`, `environment`, `user_login`, `user_id`, `runner_id`, `runner_environment` (`self-hosted`), `ci_config_ref_uri`. A token is valid for the job's timeout plus five minutes.
+**Claims.** The same names as GitLab's: `sub`, `aud`, `project_path`, `namespace_path`, `ref`, `ref_type` (`branch` or `tag`), `ref_path`, `ref_protected` (always `"false"`), `sha`, `pipeline_id`, `pipeline_source`, `job_id`, `environment`, `user_login`, `user_id`, `runner_id`, `runner_environment` (`self-hosted`), `ci_config_ref_uri`, `ci_config_sha`. `environment` and `environment_protected` (always `"false"`) are set only when the job has an `environment:`. `user_id` and `user_login` are missing when the pipeline has no forge account behind it, such as one started from the UI or with a trigger token, and `user_login` is never set on Bitbucket. A token is valid for the job's timeout plus five minutes.
 
 **Requirements and limits.**
 
