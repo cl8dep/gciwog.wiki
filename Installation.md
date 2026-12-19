@@ -98,7 +98,7 @@ You can create one at repository level or account level in Settings → Webhooks
 
 | Field | Value |
 |---|---|
-| Target URL | `<public URL>/hooks/forgejo` (Forgejo) or `<public URL>/hooks/gitea` (Gitea) |
+| Target URL | `<public URL>/hooks/forgejo` (Forgejo and Gitea) |
 | Content type | `application/json` |
 | Secret | random string |
 | Trigger | Custom events... |
@@ -207,6 +207,8 @@ After you set up the forge(s), start gciwog with the config file:
 ```sh
 docker compose up -d
 ```
+
+The sidebar's About block shows the running version.
 
 Files in `/data` inside the container must be readable by user `65532`. If using GitHub, also mount the private key and point `github.app_key` to its path inside the container.
 
