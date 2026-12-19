@@ -36,9 +36,9 @@ Creates, lists and deletes runners from the command line, for automation or for 
 
 - It writes straight to the database the settings point to, so it works on a [read-only](Configuration#read-only-mode) instance.
 - It needs no `secret_key`.
-- A running server accepts a new runner at once. A deleted runner keeps working for up to a minute, because the server caches runners for one minute.
-- With SQLite, it refuses to run when the database file does not exist, instead of creating an empty one the server never reads. Run it from the server's directory or pass the server's `--config`.
-- It reads `public_url` (or `PUBLIC_URL`) like the server does, to build the register command.
+- Run it with the server's settings: from the server's directory, or with the server's `--config` and environment. It uses the same `database`, and the same `public_url` (or `PUBLIC_URL`) for the URL in the register command. Without one, that URL falls back to `http://localhost<addr>`, like the server.
+- With SQLite, it refuses to run when the database file does not exist, instead of creating an empty one the server never reads. PostgreSQL is not checked.
+- A running server accepts a new runner at once. A runner deleted with the CLI keeps working for up to a minute, because the server rereads runners from the database every minute. Deleting from the UI takes effect immediately.
 
 ### runner create
 
@@ -52,11 +52,11 @@ It prints a `gitlab-runner register` command with the runner's token. Run it on 
 
 ### runner list
 
-Prints ID, name, tags and last contact for every runner. `(untagged)` in the tags means the runner also runs untagged jobs; `never` means it has not contacted gciwog yet.
+Prints ID, name, tags and last contact for every runner. `(untagged)` in the tags means the runner also runs untagged jobs; `never` means it has not contacted gciwog yet. The server saves last contact about every 30 seconds, so it can lag that much behind a runner that is polling.
 
 ### runner delete
 
-Deletes the runner with that ID. Then unregister it on the runner side with `gitlab-runner unregister`.
+Deletes the runner with that ID, or fails with `no runner ID`. Jobs it is already running can finish. Then unregister it on the runner side with `gitlab-runner unregister`.
 
 ## Example
 
