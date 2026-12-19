@@ -28,7 +28,7 @@ retention:
   server_log_days: 30   # 0 keeps server log entries forever
 
 admins:
-  - your-forge-login
+  - github:your-login   # forge:login
 
 read_only: false   # env: READ_ONLY
 
@@ -163,6 +163,10 @@ With OAuth2 configured, people sign in with any connected forge. gciwog reads th
 | Read (pull) | View pipelines, jobs, logs and artifacts |
 | Write (push) | Also run manual jobs, retry and cancel |
 | Listed in `admins` | Everything in every repository, plus runner management |
+
+`admins` entries are `forge:login`, for example `github:octocat` or `forgejo:alice`, so a login on one forge never matches the same name on another. A bare login (`octocat`) counts only when exactly one forge with sign in is configured. With two or more, a bare entry matches nobody.
+
+Manual runs, plays and retries use the signed-in user who clicked for access decisions, such as `needs:project`. See [[Known limits]].
 
 Sessions last 8 hours. A permission change on the forge applies at the next sign in. Without OAuth2 credentials, gciwog runs in local mode (see [[Installation]]).
 
