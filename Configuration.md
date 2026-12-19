@@ -125,7 +125,7 @@ Without a key, secrets are disabled. gciwog refuses to start when the key is inv
 | `BITBUCKET_CLIENT_ID` | OAuth2 consumer key. With the secret, enables sign in. |
 | `BITBUCKET_CLIENT_SECRET` | OAuth2 consumer secret. |
 
-Each forge handles only the webhooks sent to its own path (`/hooks/github`, `/hooks/forgejo`, `/hooks/gogs`, `/hooks/bitbucket`).
+Each forge handles only the webhooks sent to its own path (`/hooks/github`, `/hooks/forgejo`, `/hooks/gogs`, `/hooks/bitbucket`). Gitea uses `/hooks/forgejo`.
 
 ## Secret key
 
@@ -164,18 +164,18 @@ With OAuth2 configured, people sign in with any connected forge. gciwog reads th
 | Write (push) | Also run manual jobs, retry and cancel |
 | Listed in `admins` | Everything in every repository, plus runner management |
 
-`admins` entries are `forge:login`, for example `github:octocat` or `forgejo:alice`, so a login on one forge never matches the same name on another. A bare login (`octocat`) counts only when exactly one forge with sign in is configured. With two or more, a bare entry matches nobody.
+`admins` entries are `forge:login`, for example `github:octocat` or `forgejo:alice`, so a login on one forge never matches the same name on another. A bare login (`octocat`) counts only when exactly one forge with sign in is configured. With two or more, a bare entry matches nobody. At start gciwog logs a warning for each entry that matches nobody: a bare login with several forges, or a `forge:` whose forge has no sign in configured.
 
 Manual runs, plays and retries use the signed-in user who clicked for access decisions, such as `needs:project`. See [[Known limits]].
 
-Sessions last 8 hours. A permission change on the forge applies at the next sign in. Without OAuth2 credentials, gciwog runs in local mode (see [[Installation]]).
+Sessions last 8 hours. A permission change on the forge applies at the next sign in. Without OAuth2 credentials, gciwog runs open: every request is treated as an admin, so keep it off untrusted networks.
 
 ### Read-only mode
 
 With `read_only: true`, gciwog serves a public CI for open source repositories: anyone sees pipelines, jobs, logs and artifacts of every repository without signing in, and nothing can be changed.
 
 - The API rejects every request that is not a `GET`, and admin pages (runners, deliveries, server logs, forges, variables and secrets) are closed to everyone. Sign in is ignored, admins included.
-- Webhooks and runners keep working, so pipelines still run.
+- Webhooks and runners keep working, so pipelines still run. The trigger token endpoint answers 403.
 - To change settings, restart without `read_only`.
 - Logs and artifacts become public: secrets are masked in logs, but a job that prints them some other way exposes them.
 
