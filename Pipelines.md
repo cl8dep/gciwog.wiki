@@ -97,10 +97,9 @@ A job with `when: delayed` waits in the `scheduled` state. Its page shows a coun
 
 ## Needs on other pipelines and projects
 
-- `needs:pipeline:job` works in child pipelines and reaches only jobs of the same parent-child hierarchy. `pipeline` is a pipeline ID, which may use variables such as `$PARENT_PIPELINE_ID`; the parent passes it with `trigger:variables`.
 - The target job must already have finished successfully when the job starts. The job does not wait for it.
-- `needs:project` takes artifacts from the latest successful run of `ref` in a plain push pipeline (not a tag, manual, child, merge request or fork pipeline, and none with pipeline variables). It needs `artifacts: true`, allows up to five jobs, and cannot be combined with `trigger`.
-- `needs:project` needs the author's read access to the project, decided from their gciwog sign in sessions. An author who never signed in to gciwog is denied; a project's own repository needs no check. See [[Known limits]].
+- `needs:project` only considers push pipelines without pipeline variables as the latest successful run. Tag, manual, child, merge request, fork and variable-carrying pipelines are skipped.
+- `needs:project` needs the author's read access, decided from their gciwog sign in sessions. An author who never signed in to gciwog is denied. See [[Known limits]].
 - A job can have at most 50 `needs` entries on other pipelines or projects.
 
 ## Supported syntax
@@ -134,7 +133,7 @@ YAML anchors, `extends`, `!reference` and hidden jobs (`.name`) work as in GitLa
 | `only`, `except` | `refs`, `variables`, `changes`. |
 | `when` | `on_success`, `on_failure`, `always`, `manual`, `delayed`, `never`. |
 | `start_in` | See [Delayed jobs](#delayed-jobs). |
-| `manual_confirmation` | The message shows in a confirmation modal before the job runs, as plain text clipped to 500 characters. Not allowed in `default:`. |
+| `manual_confirmation` | The message is clipped to 500 characters in the confirmation modal. |
 | `allow_failure` | `true`, `false` or `exit_codes`. |
 | `needs` | `job`, `artifacts`, `optional`, `parallel:matrix`, `pipeline` and `project`. `needs: []` starts at once. See [Needs on other pipelines and projects](#needs-on-other-pipelines-and-projects). |
 | `dependencies` | |

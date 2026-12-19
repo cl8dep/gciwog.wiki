@@ -34,7 +34,7 @@ Legend: ✅ supported · ⚠️ partial · ❌ not supported
 | `pages` | ✅ | ❌ | Not planned. Requires built-in static site hosting |
 | `id_tokens:` | ✅ | ✅ | See [ID tokens](Variables-and-secrets#id-tokens-oidc). Not for pipelines from forks; `ref_protected` is always false |
 | `secrets:` | ✅ | ❌ | Not planned short-term. A job can fetch them itself with an ID token |
-| `manual_confirmation` | ✅ | ✅ | Not allowed in `default:` |
+| `manual_confirmation` | ✅ | ✅ | |
 | `run` (Step Runner) | ✅ | ❌ | Not planned. Requires GitLab's separate Step Runner binary |
 | `hooks:pre_get_sources_script` | ✅ | ❌ | Not planned |
 | `identity`, `dast_configuration` | ✅ | ❌ | Not planned. GitLab SaaS-specific integrations |
