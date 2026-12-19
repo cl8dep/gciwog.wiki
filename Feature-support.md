@@ -60,25 +60,25 @@ Legend: ✅ supported · ⚠️ partial · ❌ not supported
 |---|---|---|---|
 | `artifacts:paths`, `exclude`, `name`, `untracked`, `when`, `expire_in` | ✅ | ✅ | |
 | `artifacts:expose_as` | ✅ | ❌ | Accepted and ignored. Planned (see [#107](https://github.com/cl8dep/gciwog/issues/107)) |
-| `artifacts:reports:junit` | ✅ | ✅ | Rendered in the pipeline Tests tab, with a drill-down per job. Extras planned (see [#111](https://github.com/cl8dep/gciwog/issues/111), [#112](https://github.com/cl8dep/gciwog/issues/112), [#113](https://github.com/cl8dep/gciwog/issues/113)) |
-| `artifacts:reports:coverage_report` | ✅ | ✅ | `coverage_format: cobertura` or `jacoco` with `path`. Rendered in the pipeline Coverage tab |
-| `artifacts:reports:cobertura`, `jacoco` (legacy form) | ✅ | ✅ | Rendered in the pipeline Coverage tab |
-| `artifacts:reports:container_scanning`, `dependency_scanning`, `secret_detection` | ✅ | ✅ | Rendered in the pipeline Security tab. See [Reports in the UI](Reports-in-the-UI) |
-| `artifacts:reports:browser_performance` (and legacy `performance`) | ✅ | ✅ | Rendered in the job page sidebar |
-| `artifacts:reports:terraform` | ✅ | ✅ | Rendered in the pipeline Terraform tab (visual and raw diff) |
-| `artifacts:reports:sast` | ✅ | ⚠️ | Stored and downloadable; not rendered. Planned (see [#39](https://github.com/cl8dep/gciwog/issues/39)) |
-| `artifacts:reports:dast` | ✅ | ⚠️ | Stored and downloadable; not rendered. Planned (see [#49](https://github.com/cl8dep/gciwog/issues/49)) |
-| `artifacts:reports:codequality` | ✅ | ⚠️ | Stored and downloadable; not rendered. Planned (see [#104](https://github.com/cl8dep/gciwog/issues/104)) |
-| `artifacts:reports:dotenv` | ✅ | ⚠️ | Stored; the variables are not passed to later jobs. Planned (see [#105](https://github.com/cl8dep/gciwog/issues/105)) |
-| `artifacts:reports:annotations` | ✅ | ⚠️ | Stored and downloadable; not rendered. Planned (see [#106](https://github.com/cl8dep/gciwog/issues/106)) |
-| `artifacts:reports:metrics` | ✅ | ⚠️ | Stored and downloadable; not rendered. Planned (see [#108](https://github.com/cl8dep/gciwog/issues/108)) |
-| `artifacts:reports:sarif` | ✅ | ⚠️ | Stored and downloadable; not rendered. Planned (see [#109](https://github.com/cl8dep/gciwog/issues/109)) |
-| `artifacts:reports:api_fuzzing`, `coverage_fuzzing` | ✅ | ⚠️ | Stored and downloadable; not rendered. Planned (see [#110](https://github.com/cl8dep/gciwog/issues/110)) |
-| `artifacts:reports:load_performance` | ✅ | ⚠️ | Stored and downloadable; not rendered. Planned (see [#53](https://github.com/cl8dep/gciwog/issues/53)) |
-| `artifacts:reports:accessibility` | ✅ | ⚠️ | Stored and downloadable; not rendered. Planned (see [#54](https://github.com/cl8dep/gciwog/issues/54)) |
-| `artifacts:reports:cyclonedx` | ✅ | ⚠️ | Stored and downloadable; not rendered. Planned (see [#56](https://github.com/cl8dep/gciwog/issues/56)) |
-| `artifacts:reports:requirements` | ✅ | ⚠️ | Stored and downloadable; not rendered. Planned (see [#57](https://github.com/cl8dep/gciwog/issues/57)) |
-| `artifacts:reports:license_scanning` | ❌ | ❌ | Removed by GitLab; no bundled template. [#51](https://github.com/cl8dep/gciwog/issues/51) is moot |
+| `artifacts:reports:junit` | ✅ | ✅ | Pipeline Tests tab. Extras planned (see [#111](https://github.com/cl8dep/gciwog/issues/111), [#112](https://github.com/cl8dep/gciwog/issues/112), [#113](https://github.com/cl8dep/gciwog/issues/113)) |
+| `artifacts:reports:coverage_report` | ✅ | ✅ | Pipeline Coverage tab |
+| `artifacts:reports:cobertura`, `jacoco` (legacy form) | ✅ | ✅ | Pipeline Coverage tab |
+| `artifacts:reports:container_scanning`, `dependency_scanning`, `secret_detection` | ✅ | ✅ | Pipeline Security tab. See [Reports in the UI](Reports-in-the-UI) |
+| `artifacts:reports:browser_performance` (and legacy `performance`) | ✅ | ✅ | Job page sidebar |
+| `artifacts:reports:terraform` | ✅ | ✅ | Pipeline Terraform tab |
+| `artifacts:reports:sast` | ✅ | ⚠️ | Not rendered. Planned (see [#39](https://github.com/cl8dep/gciwog/issues/39)) |
+| `artifacts:reports:dast` | ✅ | ⚠️ | Not rendered. Planned (see [#49](https://github.com/cl8dep/gciwog/issues/49)) |
+| `artifacts:reports:codequality` | ✅ | ⚠️ | Not rendered. Planned (see [#104](https://github.com/cl8dep/gciwog/issues/104)) |
+| `artifacts:reports:dotenv` | ✅ | ⚠️ | Variables are not passed to later jobs. Planned (see [#105](https://github.com/cl8dep/gciwog/issues/105)) |
+| `artifacts:reports:annotations` | ✅ | ⚠️ | Not rendered. Planned (see [#106](https://github.com/cl8dep/gciwog/issues/106)) |
+| `artifacts:reports:metrics` | ✅ | ⚠️ | Not rendered. Planned (see [#108](https://github.com/cl8dep/gciwog/issues/108)) |
+| `artifacts:reports:sarif` | ✅ | ⚠️ | Not rendered. Planned (see [#109](https://github.com/cl8dep/gciwog/issues/109)) |
+| `artifacts:reports:api_fuzzing`, `coverage_fuzzing` | ✅ | ⚠️ | Not rendered. Planned (see [#110](https://github.com/cl8dep/gciwog/issues/110)) |
+| `artifacts:reports:load_performance` | ✅ | ⚠️ | Not rendered. Planned (see [#53](https://github.com/cl8dep/gciwog/issues/53)) |
+| `artifacts:reports:accessibility` | ✅ | ⚠️ | Not rendered. Planned (see [#54](https://github.com/cl8dep/gciwog/issues/54)) |
+| `artifacts:reports:cyclonedx` | ✅ | ⚠️ | Not rendered. Planned (see [#56](https://github.com/cl8dep/gciwog/issues/56)) |
+| `artifacts:reports:requirements` | ✅ | ⚠️ | Not rendered. Planned (see [#57](https://github.com/cl8dep/gciwog/issues/57)) |
+| `artifacts:reports:license_scanning` | ❌ | ❌ | Removed by GitLab |
 | `artifacts:access`, `public` | ✅ | ❌ | Accepted and ignored. Not planned. Requires protected branches and per-project roles |
 
 ## Cache
@@ -165,8 +165,8 @@ Legend: ✅ supported · ⚠️ partial · ❌ not supported
 | Virtual scroll for large logs | ✅ | ✅ | Windowed 2 MB fetch; only visible rows in the DOM |
 | Log retention | ✅ | ✅ | |
 | Real-time log streaming (SSE) | ✅ | ✅ | Server-sent events for logs and pipeline/job events |
-| Report rendering | ✅ | ⚠️ | JUnit, Terraform, coverage (Cobertura, JaCoCo), container scanning, dependency scanning, secret detection and browser performance are rendered. The other types are stored only; see Artifacts above and [[Reports in the UI]] |
-| Scheduled jobs tab | ✅ | ✅ | The Jobs page lists jobs waiting on `when: delayed` |
+| Report rendering | ✅ | ⚠️ | See Artifacts above and [[Reports in the UI]] |
+| Scheduled jobs tab | ✅ | ✅ | |
 | Pull request comment with report results | ✅ | ❌ | Planned (see [#103](https://github.com/cl8dep/gciwog/issues/103)) |
 | UI on phones and tablets | ✅ | ✅ | The sidebar and the job details open on demand |
 | Deployment environments UI | ✅ | ❌ | Not planned |
