@@ -20,5 +20,6 @@ A push or pull request arrives as a webhook. gciwog reads `.gitlab-ci.yml` at th
 - [[Variables and secrets]] — CI variables and encrypted secrets per forge, organization, repository and environment
 - [[Runners]] — register `gitlab-runner` and route jobs with tags
 - [[Pipelines]] — supported `.gitlab-ci.yml` keywords and pipeline behavior
+- [[CLI Reference]] - command line flags and the `runner` command
 - [[Known limitations]] — what is not yet implemented
 - [[Why gciwog]] — motivation and design decisions

@@ -21,6 +21,10 @@ docker run -d --name gciwog-runner --restart unless-stopped \
 
 When gciwog runs on the same machine, use `--url http://host.docker.internal:8080` (Docker Desktop) or the host's address on the Docker network.
 
+## From the command line
+
+`gciwog runner create`, `list` and `delete` manage runners without the UI. They write straight to the database, so they work on read-only instances and in automation. See [[CLI Reference]].
+
 ## Tags
 
 A job with `tags` goes only to runners that have all of them. A job without tags goes only to runners set to run untagged jobs. Both are chosen when the runner is created in the UI.
