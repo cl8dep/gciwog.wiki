@@ -21,5 +21,5 @@ A push or pull request arrives as a webhook. gciwog reads `.gitlab-ci.yml` at th
 - [[Runners]] — register `gitlab-runner` and route jobs with tags
 - [[Pipelines]] — supported `.gitlab-ci.yml` keywords and pipeline behavior
 - [[CLI Reference]] - command line flags and the `runner` command
-- [[Known limitations]] — what is not yet implemented
+- [[Feature support]] — what is supported compared with GitLab CI, and what is not yet
 - [[Why gciwog]] — motivation and design decisions

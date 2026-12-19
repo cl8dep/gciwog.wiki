@@ -4,7 +4,7 @@
 gciwog [flags]
 gciwog [--config file] runner create --name NAME [--tags a,b] [--run-untagged]
 gciwog [--config file] runner list
-gciwog [--config file] runner delete ID
+gciwog [--config file] runner delete [--force] ID
 ```
 
 Flags take one or two dashes: `-config` and `--config` are the same.
@@ -38,7 +38,7 @@ Creates, lists and deletes runners from the command line, for automation or for 
 - It needs no `secret_key`.
 - Run it with the server's settings: from the server's directory, or with the server's `--config` and environment. It uses the same `database`, and the same `public_url` (or `PUBLIC_URL`) for the URL in the register command. Without one, that URL falls back to `http://localhost<addr>`, like the server.
 - With SQLite, it refuses to run when the database file does not exist, instead of creating an empty one the server never reads. PostgreSQL is not checked.
-- A running server accepts a new runner at once. A runner deleted with the CLI keeps working for up to a minute, because the server rereads runners from the database every minute. Deleting from the UI takes effect immediately.
+- A running server sees a new or deleted runner at once.
 
 ### runner create
 
@@ -56,7 +56,7 @@ Prints ID, name, tags and last contact for every runner. `(untagged)` in the tag
 
 ### runner delete
 
-Deletes the runner with that ID, or fails with `no runner ID`. Jobs it is already running can finish. Then unregister it on the runner side with `gitlab-runner unregister`.
+Deletes the runner with that ID, or fails with `no runner ID`. If the runner is running jobs, it refuses and lists them; `--force` deletes it anyway. Those jobs run to the end, but no new job starts on it. Then unregister it on the runner side with `gitlab-runner unregister`.
 
 ## Example
 
@@ -71,5 +71,5 @@ ID    NAME                     TAGS                     LAST CONTACT
 3     build-1                  docker,linux             never
 
 $ gciwog runner delete 3
-Runner 3 deleted; a running server stops accepting it within a minute.
+Runner 3 deleted.
 ```

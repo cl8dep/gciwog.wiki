@@ -132,7 +132,7 @@ YAML anchors, `extends`, `!reference` and hidden jobs (`.name`) work as in GitLa
 | `release` | `tag_name`, `tag_message`, `name`, `description`, `ref`, `assets:links`. See [Releases](#releases). |
 | `trigger` | Child pipelines (`include`) and multi-project pipelines (`project`, `branch`), with `strategy: depend` and `forward`. |
 
-See [[Known limitations]] for the keywords that are not supported yet.
+See [[Feature support]] for the keywords that are not supported yet.
 
 ## Predefined variables
 

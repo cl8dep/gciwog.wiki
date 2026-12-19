@@ -1,6 +1,6 @@
-# Known limitations
+# Feature support
 
-gciwog is young. Keywords that are not supported are rejected with an error; nothing is silently skipped.
+What gciwog supports compared with GitLab CI, and what it does not yet. Keywords that are not supported are rejected with an error; nothing is silently skipped.
 
 Legend: ✅ supported · ⚠️ partial · ❌ not supported
 
@@ -129,7 +129,7 @@ Legend: ✅ supported · ⚠️ partial · ❌ not supported
 |---|---|---|---|
 | Tag matching | ✅ | ✅ | |
 | Instance runners | ✅ | ✅ | All runners behave as instance runners |
-| Create runners from the command line | ✅ | ✅ | `gciwog runner create` prints the `gitlab-runner register` command. A runner deleted this way keeps working for up to a minute. See [[CLI Reference]] |
+| Create runners from the command line | ✅ | ✅ | `gciwog runner create` prints the `gitlab-runner register` command. See [[CLI Reference]] |
 | Group / project runners | ✅ | ❌ | Not planned. No scope distinction; all runners can pick jobs from any repository |
 | Runner pause and per-runner job limit from UI | ✅ | ❌ | Planned (see [#41](https://github.com/cl8dep/gciwog/issues/41)). For now use `concurrent` and `limit` in the runner's `config.toml` |
 | Fork PR isolation / approval policy | ✅ | ✅ | Unapproved fork pipelines share runners and caches with the rest |

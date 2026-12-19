@@ -39,4 +39,4 @@ A runner reports on a running job at least every 30 seconds. If gciwog hears not
 
 ## Removing a runner
 
-Delete it in **Admin → Runners**. Its token stops working at once (within a minute when deleted with `gciwog runner delete`). Then unregister it on the runner side with `gitlab-runner unregister`.
+Delete it in **Admin → Runners**. Its token stops working at once. If it is running jobs, gciwog warns first: they run to the end, but no new job starts on it. Then unregister it on the runner side with `gitlab-runner unregister`.
