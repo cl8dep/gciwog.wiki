@@ -12,7 +12,7 @@ Legend: ✅ supported · ⚠️ partial · ❌ not supported
 | `variables` (top-level) | ✅ | ✅ | |
 | `variables:expand: false`, `options:` | ✅ | ✅ | |
 | `workflow:rules`, `name`, `auto_cancel` | ✅ | ✅ | |
-| `default:` (image, services, cache, scripts, artifacts, tags, timeout, retry, interruptible) | ✅ | ✅ | `inherit: default: false` opts out |
+| `default:` (image, services, cache, scripts, artifacts, tags, timeout, retry, interruptible) | ✅ | ✅ | |
 | `default:id_tokens` | ✅ | ✅ | |
 
 ## Job keywords
@@ -22,7 +22,7 @@ Legend: ✅ supported · ⚠️ partial · ❌ not supported
 | `script`, `before_script`, `after_script` | ✅ | ✅ | |
 | `stage`, `image`, `services`, `tags` | ✅ | ✅ | |
 | `when: on_success / on_failure / always / manual / never` | ✅ | ✅ | |
-| `when: delayed` + `start_in` | ✅ | ✅ | `start_in` from 1 second to 1 week, such as `30 seconds` or `1h 30m`. The job waits in the `scheduled` state, listed in the Jobs page's Scheduled tab. See [Pipelines](Pipelines#delayed-jobs) |
+| `when: delayed` + `start_in` | ✅ | ✅ | Shown as `scheduled` in the Jobs page's Scheduled tab. See [Pipelines](Pipelines#delayed-jobs) |
 | `allow_failure`, `timeout`, `retry`, `retry:when` | ✅ | ✅ | |
 | `variables` (job-level), `inherit` | ✅ | ✅ | |
 | `needs`, `needs:artifacts` | ✅ | ✅ | |
