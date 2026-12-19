@@ -28,6 +28,6 @@ The obvious next step is self-hosted runners. GitHub Actions self-hosted runners
 
 gciwog is a server that sits between your forge and your `gitlab-runner`. When you push a commit, the forge sends a webhook to gciwog. gciwog fetches your `.gitlab-ci.yml`, resolves includes, evaluates rules, expands matrices, and hands the resulting jobs to your runners. When each job finishes, gciwog writes a commit status back to the forge.
 
-The runner never knows it is not talking to GitLab. gciwog implements the same job API endpoint for endpoint.
+The runner never knows it is not talking to GitLab. gciwog implements the job API endpoints `gitlab-runner` calls.
 
 The key thing gciwog gives you is forge independence. The CI and the forge become separate concerns. You can be on GitHub, Forgejo, Gogs, or Bitbucket Cloud and still use the pipeline format and runner you already know.
