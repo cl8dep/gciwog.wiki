@@ -2,12 +2,13 @@
 
 ## What starts a pipeline
 
-| Event on GitHub | Pipeline | `CI_PIPELINE_SOURCE` |
+| Event | Pipeline | `CI_PIPELINE_SOURCE` |
 |---|---|---|
 | Push to a branch | Branch pipeline | `push` |
 | Push of a tag | Tag pipeline, with `CI_COMMIT_TAG` and `CI_COMMIT_TAG_MESSAGE` | `push` |
 | Pull request opened, updated or reopened | Merge request pipeline | `merge_request_event` |
 | **Run pipeline** in the UI | [Manual pipeline](#running-a-pipeline-by-hand) for a branch or tag | `web` |
+| `POST /api/v1/trigger/pipeline` | [Trigger pipeline](#trigger-tokens) for a branch or tag | `trigger` |
 | **Run** in the UI on a manual job, **Retry**, **Cancel** | Acts on an existing pipeline | |
 
 Pull requests follow GitLab's merge request semantics:
@@ -36,6 +37,22 @@ variables:
     options: [staging, production]
     description: Where to deploy
 ```
+
+## Trigger tokens
+
+A trigger token starts a pipeline from a script, with no sign in. Admins create and revoke tokens in the **Settings** tab of a repository (Admin → Repositories → **Settings**). The token is shown once, and anyone holding it can start pipelines in that repository.
+
+```sh
+curl -X POST --fail \
+  -d token=<token> -d ref=main -d "variables[KEY]=value" \
+  https://ci.example.com/api/v1/trigger/pipeline
+```
+
+- The form fields are `token`, `ref` (the default branch when empty), `tag` (`true` when `ref` is a tag) and `variables[KEY]`. The pipeline has `CI_PIPELINE_SOURCE=trigger`.
+- The token is read from the body only. A `token` in the query string is ignored, so it never reaches a URL log.
+- Only `/api/v1/trigger/pipeline` exists, not GitLab's `/projects/:id/trigger/pipeline`.
+- It answers 401 for an unknown or revoked token, 403 on a [read-only](Configuration#read-only-mode) instance and 413 for a body over 1 MiB. There is no rate limiting.
+- A trigger pipeline has no signed-in author. See [[Known limits]] for `needs:project`.
 
 ## Pull requests from forks
 
@@ -72,7 +89,7 @@ release:
 - `tag_name` is required. When the tag does not exist, it is created at `ref` (default: the pipeline's commit), annotated with `tag_message` when given.
 - `description` is text, or the path of a file in the repository at the pipeline's commit.
 - `assets:links` are listed at the end of the release notes.
-- On a forge that does not publish releases, the release is skipped with a note in the log and the job passes. GitHub publishes them as GitHub Releases.
+- GitHub, Forgejo, Gitea and Gogs publish the release. Bitbucket Cloud has none: the release is skipped with a note in the log and the job passes.
 
 The GitHub App needs Contents: Read and write for this.
 
@@ -99,7 +116,7 @@ A job with `when: delayed` waits in the `scheduled` state. Its page shows a coun
 
 - The target job must already have finished successfully when the job starts. The job does not wait for it.
 - `needs:project` only considers push pipelines without pipeline variables as the latest successful run. Tag, manual, child, merge request, fork and variable-carrying pipelines are skipped.
-- `needs:project` needs the author's read access, decided from their gciwog sign in sessions. An author who never signed in to gciwog is denied. See [[Known limits]].
+- `needs:project` needs read access of the user who ran the pipeline, decided from their gciwog sign in sessions: the author, or whoever played or retried the job. A user who never signed in to gciwog is denied. See [[Known limits]].
 - A job can have at most 50 `needs` entries on other pipelines or projects.
 
 ## Supported syntax
@@ -129,7 +146,7 @@ YAML anchors, `extends`, `!reference` and hidden jobs (`.name`) work as in GitLa
 | `image`, `services` | Passed to the runner as is. |
 | `variables` | |
 | `tags` | Picks the runner; see [[Runners]]. |
-| `rules` | `if`, `changes` (with `paths` and `compare_to`), `exists`, `when`, `allow_failure`, `variables`. |
+| `rules` | `if`, `changes` (with `paths` and `compare_to`), `exists`, `when`, `start_in`, `allow_failure`, `variables`. |
 | `only`, `except` | `refs`, `variables`, `changes`. |
 | `when` | `on_success`, `on_failure`, `always`, `manual`, `delayed`, `never`. |
 | `start_in` | See [Delayed jobs](#delayed-jobs). |
