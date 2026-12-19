@@ -1,6 +1,6 @@
 # gciwog
 
-gciwog runs `.gitlab-ci.yml` pipelines for repositories on GitHub, Forgejo, Gogs or Bitbucket Cloud, using the official `gitlab-runner` and a web UI modeled on GitLab's CI pages. It is not affiliated with or endorsed by GitLab Inc.
+gciwog runs `.gitlab-ci.yml` pipelines for repositories on GitHub, Forgejo, Gitea, Gogs or Bitbucket Cloud, using the official `gitlab-runner` and a web UI modeled on GitLab's CI pages. It is not affiliated with or endorsed by GitLab Inc.
 
 ```mermaid
 flowchart LR
@@ -22,4 +22,5 @@ A push or pull request arrives as a webhook. gciwog reads `.gitlab-ci.yml` at th
 - [[Pipelines]] — supported `.gitlab-ci.yml` keywords and pipeline behavior
 - [[CLI Reference]] - command line flags and the `runner` command
 - [[Feature support]] — what is supported compared with GitLab CI, and what is not yet
+- [[Known limits]] - what does not work, or differs from GitLab
 - [[Why gciwog]] — motivation and design decisions
