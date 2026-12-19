@@ -88,6 +88,22 @@ A new commit on the same branch or pull request cancels the older pipeline, foll
 
 `workflow:auto_cancel:on_job_failure: all` cancels the pipeline as soon as a job fails.
 
+## Delayed jobs
+
+`when: delayed` with `start_in` holds a job back for a while, as in GitLab:
+
+```yaml
+deploy:
+  script: ./deploy.sh
+  when: delayed
+  start_in: 30 minutes
+```
+
+- `start_in` takes from 1 second to 1 week, as `30 seconds`, `10 minutes`, `1 hour` or `1h 30m`.
+- The job waits in the `scheduled` state until its time comes. Its page shows a countdown and **Run job now** starts it early. The Jobs page lists these jobs in its **Scheduled** tab.
+- The time is counted from when the jobs it needs (or the previous stage) finish, not from the start of the pipeline. Jobs after it wait until it has run.
+- Retrying a delayed job that already ran starts it at once.
+
 ## Supported syntax
 
 gciwog accepts what is listed here and rejects anything else with an error that names the keyword, so a pipeline never passes while skipping part of what it asked for.
@@ -99,12 +115,12 @@ gciwog accepts what is listed here and rejects anything else with an error that 
 | `stages` | `.pre` and `.post` included. |
 | `variables` | Plain values, or `value` with `description`, `options` and `expand`. |
 | `workflow` | `rules` (with `variables` and `auto_cancel`), `name`, `auto_cancel`. |
-| `default` | `image`, `services`, `cache`, `before_script`, `after_script`, `artifacts`, `tags`, `timeout`, `interruptible`. |
+| `default` | `image`, `services`, `cache`, `before_script`, `after_script`, `artifacts`, `tags`, `timeout`, `retry`, `interruptible`, `id_tokens`. |
 | `include` | `local` (with wildcards), `template`, `remote`, `project` (with `ref` and `file`), `artifact` with `job` for child pipelines, `rules` and `inputs`. |
 | `spec:inputs` | `default`, `type`, `options`, `regex`, `description`. |
 | `image`, `services`, `cache`, `before_script`, `after_script` | Deprecated at the top level in GitLab, accepted as defaults. |
 
-YAML anchors, `extends`, `!reference` and hidden jobs (`.name`) work as in GitLab. GitLab's CI templates (`include:template`) are bundled.
+YAML anchors, `extends`, `!reference` and hidden jobs (`.name`) work as in GitLab. GitLab's CI templates (`include:template`) are bundled, as they are; see [[Known limits]] for the ones that do not work.
 
 ### Jobs
 
@@ -117,14 +133,17 @@ YAML anchors, `extends`, `!reference` and hidden jobs (`.name`) work as in GitLa
 | `tags` | Picks the runner; see [[Runners]]. |
 | `rules` | `if`, `changes` (with `paths` and `compare_to`), `exists`, `when`, `allow_failure`, `variables`. |
 | `only`, `except` | `refs`, `variables`, `changes`. |
-| `when` | `on_success`, `on_failure`, `always`, `manual`, `never`. |
+| `when` | `on_success`, `on_failure`, `always`, `manual`, `delayed`, `never`. |
+| `start_in` | Required with `when: delayed`, valid only with it; also used when `rules:when: delayed` picks it. See [Delayed jobs](#delayed-jobs). |
 | `allow_failure` | `true`, `false` or `exit_codes`. |
 | `needs` | `job`, `artifacts`, `optional`, `parallel:matrix`. `needs: []` starts at once. |
 | `dependencies` | |
-| `artifacts` | Paths, `exclude`, `name`, `untracked`, `when`, `expire_in`, `reports`. Downloadable from the UI. |
+| `artifacts` | Paths, `exclude`, `name`, `untracked`, `when`, `expire_in`, `reports`. Downloadable from the UI; see [[Reports in the UI]] for the rendered `reports`. |
 | `cache` | Including `key:files` and `key:prefix`. |
 | `parallel` | A number or `matrix`. |
-| `retry` | `max` from 0 to 2, `when`, `exit_codes`. |
+| `retry` | `max` from 0 to 2, `when`, `exit_codes`. Also accepted under `default:`; `inherit: default: false` opts out. |
+| `resource_group` | Serializes jobs across pipelines. |
+| `id_tokens` | See [ID tokens](Variables-and-secrets#id-tokens-oidc). |
 | `timeout` | |
 | `interruptible` | Used by auto-cancel. |
 | `inherit` | `default` and `variables`. |
