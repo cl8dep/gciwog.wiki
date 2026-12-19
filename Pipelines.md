@@ -49,6 +49,7 @@ A pull request from a fork runs code written by someone outside the repository. 
 
 - Each push to the pull request makes a new pipeline, which waits for its own approval.
 - Waiting pipelines report a pending `gciwog-mr` status on the pull request. If the rules leave no job once approved (jobs without `rules` only run in branch pipelines), the pipeline is skipped, not failed.
+- On Forgejo, a pull request pushed with AGit (`git push origin HEAD:refs/for/main`) counts as a fork, since anyone who can read the repository can open one.
 - `CI_MERGE_REQUEST_SOURCE_PROJECT_PATH` is the fork. Runners fetch the commit from the repository's `refs/pull/<n>/head`.
 - GitHub, Forgejo, Gitea and Gogs support it. Bitbucket keeps a fork's commits out of the destination repository, so its fork pull requests still do not run.
 

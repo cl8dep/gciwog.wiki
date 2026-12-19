@@ -107,7 +107,7 @@ Legend: ✅ supported · ⚠️ partial · ❌ not supported
 | Scheduled pipelines | ✅ | ❌ | Planned (see [#25](https://github.com/cl8dep/gciwog/issues/25)) |
 | API trigger | ✅ | ❌ | Planned (see [#43](https://github.com/cl8dep/gciwog/issues/43)) |
 | Manual pipeline from UI | ✅ | ✅ | See [Pipelines](Pipelines#running-a-pipeline-by-hand) |
-| Fork PR | ✅ | ✅ | Per [fork policy](Pipelines#pull-requests-from-forks). Not on Bitbucket |
+| Fork PR | ✅ | ✅ | Per [fork policy](Pipelines#pull-requests-from-forks). Forgejo AGit pull requests count as forks. Not on Bitbucket |
 | Merge result pipeline | ✅ | ❌ | Not planned yet |
 | Merge train | ✅ | ❌ | Not planned. Very high architectural complexity; requires sequential coordination across pipelines |
 
@@ -129,6 +129,7 @@ Legend: ✅ supported · ⚠️ partial · ❌ not supported
 |---|---|---|---|
 | Tag matching | ✅ | ✅ | |
 | Instance runners | ✅ | ✅ | All runners behave as instance runners |
+| Create runners from the command line | ✅ | ✅ | `gciwog runner create` prints the `gitlab-runner register` command. A runner deleted this way keeps working for up to a minute. See [[CLI Reference]] |
 | Group / project runners | ✅ | ❌ | Not planned. No scope distinction; all runners can pick jobs from any repository |
 | Runner pause and per-runner job limit from UI | ✅ | ❌ | Planned (see [#41](https://github.com/cl8dep/gciwog/issues/41)). For now use `concurrent` and `limit` in the runner's `config.toml` |
 | Fork PR isolation / approval policy | ✅ | ✅ | Unapproved fork pipelines share runners and caches with the rest |
@@ -140,6 +141,7 @@ Legend: ✅ supported · ⚠️ partial · ❌ not supported
 | GitHub | ✅ | ✅ | |
 | Forgejo / Gogs | — | ✅ | |
 | Bitbucket Cloud | — | ✅ | |
+| SHA-256 repositories | ⚠️ | ✅ | Runners clone them with the repository's object format |
 | GitLab (as a forge) | ✅ | ❌ | Not planned. gciwog uses GitLab CI syntax but cannot use GitLab as the forge |
 
 ## Server and platform
@@ -150,7 +152,8 @@ Legend: ✅ supported · ⚠️ partial · ❌ not supported
 | Virtual scroll for large logs | ✅ | ✅ | Windowed 2 MB fetch; only visible rows in the DOM |
 | Log retention | ✅ | ✅ | |
 | Real-time log streaming (SSE) | ✅ | ✅ | Server-sent events for logs and pipeline/job events |
-| Report rendering (JUnit, coverage, security) | ✅ | ❌ | Planned (see [#35](https://github.com/cl8dep/gciwog/issues/35), [#37](https://github.com/cl8dep/gciwog/issues/37), [#39](https://github.com/cl8dep/gciwog/issues/39)) |
+| Report rendering (JUnit, Terraform, coverage, security) | ✅ | ⚠️ | JUnit and Terraform are rendered. Coverage and security reports are planned (see [#37](https://github.com/cl8dep/gciwog/issues/37), [#39](https://github.com/cl8dep/gciwog/issues/39)) |
+| UI on phones and tablets | ✅ | ✅ | The sidebar and the job details open on demand |
 | Deployment environments UI | ✅ | ❌ | Not planned |
 | Container / package registry | ✅ | ❌ | Not planned. Jobs that push images need their own registry |
 | Protected branches | ✅ | ❌ | Planned (see [#38](https://github.com/cl8dep/gciwog/issues/38)) |
