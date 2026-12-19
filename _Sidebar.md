@@ -6,7 +6,6 @@
 - [[Variables and secrets]]
 - [[Runners]]
 - [[Pipelines]]
-- [[Reports in the UI]]
 - [[CLI Reference]]
 - [[Feature support]]
 - [[Known limits]]

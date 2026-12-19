@@ -61,9 +61,9 @@ Legend: ✅ supported · ⚠️ partial · ❌ not supported
 | `artifacts:paths`, `exclude`, `name`, `untracked`, `when`, `expire_in` | ✅ | ✅ | |
 | `artifacts:expose_as` | ✅ | ❌ | Accepted and ignored. Planned (see [#107](https://github.com/cl8dep/gciwog/issues/107)) |
 | `artifacts:reports:junit` | ✅ | ✅ | Pipeline Tests tab. Extras planned (see [#111](https://github.com/cl8dep/gciwog/issues/111), [#112](https://github.com/cl8dep/gciwog/issues/112), [#113](https://github.com/cl8dep/gciwog/issues/113)) |
-| `artifacts:reports:coverage_report` | ✅ | ✅ | Pipeline Coverage tab |
+| `artifacts:reports:coverage_report` | ✅ | ✅ | Pipeline Coverage tab. Reports from several jobs are combined by adding covered and total lines |
 | `artifacts:reports:cobertura`, `jacoco` (legacy form) | ✅ | ✅ | Pipeline Coverage tab |
-| `artifacts:reports:container_scanning`, `dependency_scanning`, `secret_detection` | ✅ | ✅ | Pipeline Security tab. See [Reports in the UI](Reports-in-the-UI) |
+| `artifacts:reports:container_scanning`, `dependency_scanning`, `secret_detection` | ✅ | ✅ | Pipeline Security tab. Shows at most 500 findings per report, the most severe first. `secret_detection` never stores the secret |
 | `artifacts:reports:browser_performance` (and legacy `performance`) | ✅ | ✅ | Job page sidebar |
 | `artifacts:reports:terraform` | ✅ | ✅ | Pipeline Terraform tab |
 | `artifacts:reports:sast` | ✅ | ⚠️ | Not rendered. Planned (see [#39](https://github.com/cl8dep/gciwog/issues/39)) |
@@ -165,7 +165,7 @@ Legend: ✅ supported · ⚠️ partial · ❌ not supported
 | Virtual scroll for large logs | ✅ | ✅ | Windowed 2 MB fetch; only visible rows in the DOM |
 | Log retention | ✅ | ✅ | |
 | Real-time log streaming (SSE) | ✅ | ✅ | Server-sent events for logs and pipeline/job events |
-| Report rendering | ✅ | ⚠️ | See Artifacts above and [[Reports in the UI]] |
+| Report rendering | ✅ | ⚠️ | See the `artifacts:reports` rows above |
 | Scheduled jobs tab | ✅ | ✅ | |
 | Pull request comment with report results | ✅ | ❌ | Planned (see [#103](https://github.com/cl8dep/gciwog/issues/103)) |
 | UI on phones and tablets | ✅ | ✅ | The sidebar and the job details open on demand |

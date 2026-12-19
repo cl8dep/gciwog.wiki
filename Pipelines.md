@@ -129,7 +129,7 @@ YAML anchors, `extends`, `!reference` and hidden jobs (`.name`) work as in GitLa
 | `allow_failure` | `true`, `false` or `exit_codes`. |
 | `needs` | `job`, `artifacts`, `optional`, `parallel:matrix`. `needs: []` starts at once. |
 | `dependencies` | |
-| `artifacts` | Paths, `exclude`, `name`, `untracked`, `when`, `expire_in`, `reports`. Downloadable from the UI; see [[Reports in the UI]] for the rendered `reports`. |
+| `artifacts` | Paths, `exclude`, `name`, `untracked`, `when`, `expire_in`, `reports`. Downloadable from the UI. |
 | `cache` | Including `key:files` and `key:prefix`. |
 | `parallel` | A number or `matrix`. |
 | `retry` | `max` from 0 to 2, `when`, `exit_codes`. |
